@@ -37,11 +37,11 @@ if (stage) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
-  camera.position.set(7.5, 6.5, 9);
+  camera.position.set(9.5, 8, 11.5);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
   controls.enablePan = false; controls.minDistance = 6; controls.maxDistance = 34;
-  controls.target.set(0, 0, 0);
+  controls.target.set(0, -0.4, 0);
   controls.autoRotate = !still; controls.autoRotateSpeed = 0.6;
   controls.addEventListener('start', () => { controls.autoRotate = false; camGoal = null; });
 
@@ -196,7 +196,7 @@ if (stage) {
     { k: 'pcb', p: [1.3, 0.5, -0.9], t: 'Carte GPS bi-fréquence', d: 'Une position qui tient sous les arbres et au fond des gorges.' },
     { k: 'batt', p: [-1.2, 0.2, -1.0], t: 'Batterie', d: 'Jusqu’à 90 heures de GPS en continu, 150 en mode économie.' },
     { k: 'back', p: [0.75, -1.0, 0.75], t: 'Capteurs', d: 'Cardio optique, baromètre, boussole et thermomètre.' },
-    { k: 'strap', p: [0.95, -1.35, 5.2], t: 'Nylon tissé', d: 'Il sèche en quelques minutes et ne frotte pas après vingt heures.' },
+    { k: 'strap', p: [0.0, -1.35, 5.3], t: 'Nylon tissé', d: 'Il sèche en quelques minutes et ne frotte pas après vingt heures.' },
   ];
   const hsWrap = document.getElementById('hs3d');
   const card = document.getElementById('hcard3d');
@@ -240,11 +240,11 @@ if (stage) {
   let fitK = 1;
   function goTo(pos, target = new THREE.Vector3(), fit = true) { camGoal = fit ? pos.clone().sub(target).multiplyScalar(fitK).add(target) : pos.clone(); tgtGoal = target.clone(); }
   const VIEWS = {
-    trois: [new THREE.Vector3(7.5, 6.5, 9), new THREE.Vector3(0, 0, 0)],
+    trois: [new THREE.Vector3(9.5, 8, 11.5), new THREE.Vector3(0, -0.4, 0)],
     face: [new THREE.Vector3(0.01, 13, 1.2), new THREE.Vector3(0, 0, 0)],
     profil: [new THREE.Vector3(12, 0.6, 0.01), new THREE.Vector3(0, 0, 0)],
     dos: [new THREE.Vector3(0.01, -12, 2.5), new THREE.Vector3(0, -0.5, 0)],
-    eclate: [new THREE.Vector3(11, 4, 11), new THREE.Vector3(0, -0.6, 0)],
+    eclate: [new THREE.Vector3(15, 4.5, 15), new THREE.Vector3(0, -0.8, 0)],
   };
   function setExplode(v) { explodeGoal = v; const r = document.getElementById('xpl'); if (r) r.value = v; }
 
