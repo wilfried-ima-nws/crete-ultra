@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Crête Ultra : page de lancement d’une montre GPS d’ultra-trail fictive, atelier 3D, film lu au défilement, simulation de course.">
+<meta property="og:title" content="Crête Ultra">
+<title>Crête Ultra lancement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE lancement produit, ton d'instrument de montagne : sec, précis, chiffré
+   IDEA l'écran d'une montre de course agrandi à la taille d'une page : télémétrie, profil d'altitude, chapitres numérotés
+   PICTURE le film lu au scroll, une mosaïque de chiffres sur photos, un cadran interactif, des jauges de capteurs
+   COLOUR nuit graphite, titane clair, orange du bouton comme seul signal
+   TYPE Archivo étroit 800 en capitales pour les titres, Archivo pour le texte, JetBrains Mono pour les mesures
+   LAYOUT bandes sombres pleine largeur, contenu sur 1320 px ; sur téléphone tout s'empile, le cadran passe sous le texte */
+:root{color-scheme:dark;--bg:#0e0f11;--bg2:#15171a;--bg3:#1c1f23;--ink:#eeece6;--mute:#9a9ca1;--dim:#62656b;--line:#2a2d32;--ti:#c9c8c2;--or:#ff5b14;--or2:#ff7a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:62px;font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;font-stretch:72%;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,68px)}
+h3{font-size:22px}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.04em}
+.or{color:var(--or)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(72px,9vw,140px)}
+.lede{color:var(--mute);font-size:18px;max-width:52ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#111;text-decoration:none;border:0;font:700 15px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.btn::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--or)}
+.btn:hover{background:#fff}
+.btn.or{background:var(--or);color:#140a03}.btn.or::after{background:#140a03}
+.btn.or:hover{background:var(--or2)}
+/* nav */
+nav.top{position:fixed;inset:0 0 auto;z-index:40;background:rgba(14,15,17,.86);backdrop-filter:blur(12px)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;min-height:56px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font-weight:900;font-stretch:72%;font-size:24px;letter-spacing:.02em}
+.brand span{color:var(--dim);font-size:13px}
+.navl{display:flex;gap:20px;flex-wrap:wrap}
+.navl a{text-decoration:none;font-size:14px;color:var(--mute);padding:6px 0;border-bottom:2px solid transparent}
+.navl a:hover,.navl a.on{color:var(--ink);border-bottom-color:var(--or)}
+.tele{margin-left:auto;display:flex;gap:16px;color:var(--mute);white-space:nowrap}
+.tele b{color:var(--ink);font-weight:500}
+.navb .btn{min-height:36px;padding:0 16px;font-size:14px}
+.alt{display:block;width:100%;height:16px}
+/* buy bar */
+.buy{position:fixed;inset:auto 0 0;z-index:40;background:#08090a;border-top:1px solid var(--line)}
+.buy .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.buy .nm{font-weight:700}
+.buy .nm span{color:var(--mute);font-weight:400}
+.buy .rt{display:flex;align-items:center;gap:18px}
+.buy .pr{font-weight:800;font-stretch:72%;font-size:26px;white-space:nowrap}
+/* film */
+#film{position:relative;height:640vh;background:#111}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#111}
+.stage video,.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img.poster{transition:opacity .4s}
+.shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(0deg,rgba(10,11,13,.85),rgba(10,11,13,0));pointer-events:none}
+.big{position:absolute;left:0;right:0;top:76px;text-align:center;font-weight:900;font-stretch:72%;font-size:clamp(90px,21vw,330px);line-height:.8;letter-spacing:-.01em;color:rgba(238,236,230,.9);mix-blend-mode:soft-light;pointer-events:none;transition:opacity .4s}
+.hero{position:absolute;left:max(4vw,16px);bottom:92px;max-width:420px;transition:opacity .35s}
+.hero h1{font-size:clamp(30px,3vw,42px)}
+.hero p{color:#cfcdc7;margin:12px 0 18px}
+.chap{position:absolute;left:max(4vw,16px);bottom:118px;max-width:520px}
+.ch{position:absolute;left:0;bottom:0;width:min(520px,86vw);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.ch.on{opacity:1;transform:none}
+.ch h2{font-size:clamp(34px,3.6vw,54px)}
+.ch p{color:#cfcdc7;margin-top:10px}
+.ch .mono{display:block;margin-top:10px;color:var(--or)}
+.idx{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:70px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;opacity:0;transition:opacity .35s}
+.idx.on{opacity:1}
+.idx div{position:relative;padding:8px 10px;background:rgba(255,255,255,.08);color:#b9b8b3;overflow:hidden}
+.idx div i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(255,91,20,.85);z-index:0}
+.idx div span{position:relative;z-index:1}
+.load{position:absolute;right:max(4vw,16px);top:84px;color:#b9b8b3}
+.dim{opacity:0 !important}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
+.tile{position:relative;background:var(--bg3);overflow:hidden;min-height:360px;display:flex;align-items:flex-end}
+.tile.w2{grid-column:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,11,13,.82) 0,rgba(10,11,13,0) 55%)}
+.tile .t{position:relative;z-index:1;padding:20px}
+.tile b{display:block;font-weight:900;font-stretch:72%;font-size:clamp(56px,6vw,96px);line-height:.85}
+.tile b small{font-size:.38em;margin-left:4px;color:var(--ti)}
+.tile .mono{color:#c9c8c2;margin-top:8px;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.strip .mono{color:var(--or);font-size:14px}
+.strip p{color:var(--mute);font-size:15px;margin-top:6px}
+/* full bleed */
+.bleed{position:relative;height:min(92svh,920px);overflow:hidden;background:#222}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.bleed .tag{position:absolute;left:max(4vw,16px);top:24px;color:#e8e6e0;background:rgba(10,11,13,.55);padding:6px 10px}
+.bleed .say{position:absolute;left:max(4vw,16px);bottom:44px;max-width:640px}
+.bleed .say h2{font-size:clamp(40px,5vw,76px)}
+.bleed .say p{color:#e2e0da;margin-top:14px;max-width:48ch}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,11,13,.75) 0,rgba(10,11,13,0) 50%);pointer-events:none}
+.bleed .tag,.bleed .say{z-index:1}
+/* two column */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.specs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.specs3 .mono{color:var(--or);font-size:14px}
+.specs3 p{color:var(--mute);font-size:14px;margin-top:6px}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg3)}
+.pic figcaption{margin-top:10px;color:var(--dim)}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:44px}
+.modes{border-top:1px solid var(--line)}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mode b{font-weight:700}
+.mode p{color:var(--mute);font-size:14px;grid-column:1}
+.mode .h{grid-row:1 / span 2;grid-column:2;font-weight:800;font-stretch:72%;font-size:30px;white-space:nowrap;align-self:center}
+.panel{background:var(--bg2);padding:clamp(20px,3vw,32px)}
+.panel h3{font-size:20px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.seg button{min-height:40px;padding:0 14px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:500 14px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.panel label{display:block;color:var(--mute);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.res{display:flex;align-items:baseline;gap:14px;margin-top:14px;flex-wrap:wrap}
+.res b{font-weight:900;font-stretch:72%;font-size:clamp(64px,7vw,104px);line-height:.85}
+.res span{color:var(--mute);max-width:24ch}
+.gauge{height:10px;background:#2a2d32;margin-top:16px}
+.gauge i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.warn{min-height:1.4em;margin-top:10px;color:var(--or2);font-size:14px}
+/* watch face */
+.face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.tabs{margin-top:28px;border-top:1px solid var(--line)}
+.tabs button{display:grid;grid-template-columns:3em minmax(0,1fr);width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;color:var(--mute);font:600 16px Archivo,sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.02em}
+.tabs button .mono{color:var(--dim);align-self:center}
+.tabs button span.d{grid-column:2;display:none;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;color:var(--mute);margin-top:6px}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true] .mono{color:var(--or)}
+.tabs button[aria-selected=true] span.d{display:block}
+.dial{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+/* sensors */
+.sens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
+.sn{background:var(--bg2);padding:18px 18px 20px}
+.sn svg{width:100%;aspect-ratio:1;display:block}
+.sn h3{font-size:18px;margin-top:10px}
+.sn p{color:var(--mute);font-size:14px;margin-top:6px}
+/* accordion */
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:first-of-type{border-top:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:700;font-stretch:72%;text-transform:uppercase;font-size:20px;min-height:48px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--or);font-weight:400;font-size:24px;line-height:.9}
+.acc details[open] summary{color:var(--or)}
+.acc details[open] summary::after{content:"–"}
+.acc details p{color:var(--mute);padding:0 0 18px;max-width:60ch}
+/* specs table */
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin-top:36px}
+.st h3{font-size:18px;color:var(--or);margin:26px 0 6px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{font-weight:400;color:var(--mute);width:44%;padding-right:16px}
+td{font-weight:600;font-variant-numeric:tabular-nums}
+/* cta */
+.cta{background:var(--or);color:#140a03}
+.cta h2{font-size:clamp(48px,8vw,128px);font-weight:900}
+.cta p{color:#3b1b08;margin-top:12px;max-width:48ch}
+.ctaRow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:end}
+form{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:2px solid #140a03}
+form label{width:100%;font-size:14px;font-weight:600;margin-bottom:6px}
+form input{flex:1 1 220px;font:400 18px Archivo,sans-serif;min-height:52px;border:0;background:transparent;color:#140a03;padding:0}
+form input::placeholder{color:#7a3a14}
+.cta .btn{background:#140a03;color:#fff}
+.cta .btn::after{background:var(--or)}
+#ok{min-height:1.5em;margin-top:12px;font-weight:600}
+.trust{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#3b1b08}
+footer{padding-block:48px 28px;font-size:15px;color:var(--mute)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fcols b{display:block;color:var(--ink);margin-bottom:10px}
+.fcols a{display:block;text-decoration:none;padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.legal{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* grain */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* night mode */
+html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contrast(1.05)}
+.nightb{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:500 13px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nightb::before{content:"";width:8px;height:8px;border-radius:50%;background:#e23a1f}
+.nightb[aria-pressed=true]{color:var(--ink);border-color:#e23a1f}
+/* hotspots */
+.hs{position:relative;margin-top:40px;background:#111;overflow:hidden}
+.hs img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
+.dot::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,91,20,.28)}
+.dot::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;color:#140a03;font:700 11px "JetBrains Mono",monospace}
+.dot[aria-expanded=true]::before{background:var(--ink);box-shadow:0 0 0 6px rgba(238,236,230,.25)}
+.hsx{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hcard{background:var(--bg2);padding:24px;margin-top:40px;min-height:220px}
+.hcard h3{font-size:26px;margin:10px 0 10px}
+.hcard p{color:var(--mute)}
+.hlist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:2px}
+.hlist button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:var(--mute);font:500 15px Archivo,sans-serif;cursor:pointer;display:grid;grid-template-columns:2.4em 1fr}
+.hlist button[aria-pressed=true]{color:var(--ink)}
+.hlist button[aria-pressed=true] .mono{color:var(--or)}
+/* wrist */
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.wbox{background:var(--bg2);padding:clamp(18px,3vw,32px)}
+.wbox svg{width:100%;height:260px;display:block}
+.adv{margin-top:14px;font-size:17px;min-height:3em}
+.adv b{color:var(--or)}
+/* simulation */
+.sim{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+.simg{background:var(--bg2);padding:18px}
+.simg .fig{position:relative;height:300px}
+.simg .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.play svg{width:16px;height:16px;display:block}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ctrl input{flex:1}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#140a03;cursor:pointer;display:grid;place-items:center;flex:none}
+.sims{background:var(--bg2);padding:18px;display:flex;flex-direction:column;gap:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{border-top:1px solid var(--line);padding-top:8px}
+.kv b{display:block;font-weight:800;font-stretch:72%;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.kv .mono{color:var(--mute)}
+.ev{border-left:3px solid var(--or);padding:8px 12px;background:var(--bg3);min-height:4.2em}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:4px;max-height:220px;overflow:auto}
+.log li{display:grid;grid-template-columns:4.2em 1fr;gap:8px;font-size:14px;color:var(--dim)}
+.log li.past{color:var(--mute)}
+.log li.now{color:var(--ink)}
+.log li span{font-family:"JetBrains Mono",monospace;font-size:12px;padding-top:2px}
+/* configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:40px}
+.cfgv{background:radial-gradient(circle at 50% 45%,#23262b,#121315 70%);display:grid;place-items:center;padding:24px;min-height:520px}
+.cfgv svg{width:min(320px,80%);height:auto}
+.opt{margin-top:22px}
+.opt .mono{color:var(--mute)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.sw button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 8px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:500 14px Archivo,sans-serif;cursor:pointer;border-radius:999px}
+.sw button i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+.sw button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.sum{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sum b{font-weight:900;font-stretch:72%;font-size:56px;line-height:.9}
+/* compare */
+.cmp{margin-top:40px;overflow-x:auto}
+.cmp table{min-width:560px}
+.cmp th{width:auto}
+.cmp thead th{font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:24px;color:var(--ink);padding-bottom:16px}
+.cmp thead th.us{color:var(--or)}
+.cmp td.us{color:var(--ink)}
+.cmp td{color:var(--mute)}
+/* gallery */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,620px);margin:0;scroll-snap-align:start;min-width:0}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg3)}
+.gal figcaption{margin-top:8px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.gnav{display:flex;gap:8px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3d43;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.gnav button:hover{border-color:var(--ink)}
+/* countdown */
+.cd{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.cd div{min-width:64px}
+.cd b{display:block;font-weight:900;font-stretch:72%;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px}
+@media(max-width:900px){.hsx,.wr,.sim,.cfg{grid-template-columns:minmax(0,1fr)}.cfgv{min-height:380px}}
+
+/* atelier 3D */
+.studio{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px;margin-top:40px}
+.stage3d{position:relative;min-height:min(78vh,720px);background:radial-gradient(circle at 50% 38%,#30343a,#101113 72%);overflow:hidden}
+.stage3d.blue{background:radial-gradient(circle at 50% 40%,#123a66,#071a30 75%)}
+.stage3d canvas{cursor:grab}.stage3d canvas:active{cursor:grabbing}
+.stage3d canvas:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+.fallback3{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
+.fallback3 svg{width:min(300px,70%);height:auto}
+.has3d .fallback3{display:none}
+.no3d .only3d,.no3d .views3,.no3d .drag{display:none !important}
+.drag{position:absolute;left:16px;top:14px;color:#8d8f94}
+.hs3wrap{position:absolute;inset:0;pointer-events:none}
+.hs3{position:absolute;left:0;top:0;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:#140a03;font:700 11px "JetBrains Mono",monospace;transition:opacity .25s;pointer-events:auto;display:grid;place-items:center;padding:0}
+.hs3::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px rgba(255,91,20,.25);z-index:-1}
+.hs3{z-index:1}
+.hs3[aria-pressed=true]::before{background:var(--ink);box-shadow:0 0 0 7px rgba(238,236,230,.22)}
+.hcard3{position:absolute;left:16px;bottom:66px;max-width:min(340px,80%);background:rgba(12,13,15,.9);backdrop-filter:blur(8px);padding:16px 40px 16px 18px;border-left:3px solid var(--or);z-index:2}
+.hcard3 h3{font-size:22px;margin:8px 0 6px}
+.hcard3 p{color:#c9c7c1;font-size:15px}
+.hcard3 .x{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;color:#9a9ca1;font-size:22px;cursor:pointer}
+.views3{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.views3 button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(12,13,15,.66);color:#cfcdc7;cursor:pointer;font:500 13px Archivo,sans-serif;backdrop-filter:blur(6px)}
+.views3 button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.panel3{background:var(--bg);padding:clamp(18px,3vw,28px)}
+.panel3 .opt:first-child{margin-top:0}
+.panel3 label.mono{display:block;color:var(--mute);margin-bottom:6px}
+.bpb{margin-top:18px;min-height:44px;padding:0 16px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:600 14px Archivo,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.bpb .mono{border:1px solid currentColor;padding:1px 6px}
+.bpb[aria-pressed=true]{background:#123a66;border-color:#5fa2ff;color:#d8e8ff}
+/* terrain */
+.vtabs{display:flex;gap:6px;margin-bottom:12px}
+.vtabs button{min-height:36px;padding:0 14px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:500 13px Archivo,sans-serif;cursor:pointer}
+.vtabs button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.terrain{position:relative;height:300px;display:none;background:#15171a}
+.simg.t3d .terrain{display:block}.simg.t3d .fig{display:none}
+/* tilt */
+.tile{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage3d{min-height:520px}}
+@media(max-width:1100px){.tele{display:none}.nightb{margin-left:auto}}
+@media(max-width:900px){.navl{display:none}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.sens{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .two,.face,.calc,.st,.ctaRow{grid-template-columns:minmax(0,1fr)}
+ .tile.w2{grid-column:span 2}.tile{min-height:280px}
+ .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .specs3{grid-template-columns:minmax(0,1fr)}
+ .buy .nm span{display:none}
+ .idx{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-aspect-ratio:1/1){.stage video,.stage img.poster{object-position:35% 50%}}
+@media(prefers-reduced-motion:reduce){.ch,.hero,.big,.idx,.tile img,.gauge i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Navigation principale">
+ <div class="wrap">
+  <a class="brand" href="#film"><b>CRÊTE</b><span>Ultra</span></a>
+  <div class="navl" id="navl"><a href="#film">Aperçu</a><a href="#points">Essentiel</a><a href="#simulation">Simulation</a><a href="#configurer">Atelier 3D</a><a href="#specs">Fiche technique</a></div>
+  <div class="tele mono" aria-hidden="true"><span>KM <b id="tk">0</b></span><span>ALT <b id="ta">1 240</b> m</span><span>D+ <b id="td">0</b> m</span><span id="tt">06:00</span></div>
+  <button class="nightb" id="night" type="button" aria-pressed="false" title="Passe toute la page en lumière rouge, comme la montre la nuit">Mode nuit</button>
+  <div class="navb"><a class="btn" href="#precommande">Précommander</a></div>
+ </div>
+ <svg class="alt" id="alt" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"></svg>
+</nav>
+
+<section id="film" aria-label="La montre se démonte au défilement">
+ <div class="stage">
+  <img class="poster" id="poster" src="../assets/poster3.jpg" alt="Un coureur en montagne regarde la montre Crête Ultra à son poignet">
+  <video id="v" muted playsinline preload="none" aria-hidden="true"></video>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="big" id="big" aria-hidden="true">CRÊTE</div>
+  <div class="hero" id="hero">
+   <h1>La montre des très longues courses</h1>
+   <p>90 h de GPS en continu, 58 g au poignet, titane et saphir.</p>
+   <a class="btn or" href="#precommande">Précommander, <span id="hprice">649 €</span></a>
+  </div>
+  <div class="chap" aria-live="polite">
+   <div class="ch" data-a=".40" data-b=".52"><h2>Vue éclatée</h2><p>Du verre au bracelet, chaque pièce a un rôle et une seule.</p><span class="mono">8 COUCHES · 47 MM</span></div>
+   <div class="ch" data-a=".52" data-b=".62"><h2>Verre saphir</h2><p>Un saphir plat, à fleur de lunette, qui garde l’écran net après des centaines d’heures dehors.</p><span class="mono">SAPHIR · 9 MOHS</span></div>
+   <div class="ch" data-a=".62" data-b=".72"><h2>Écran toujours allumé</h2><p>Il reste visible sans geste du poignet, et passe en rouge à la nuit tombée.</p><span class="mono">1,4 POUCE · 3 NIVEAUX</span></div>
+   <div class="ch" data-a=".72" data-b=".84"><h2>Batterie longue durée</h2><p>Jusqu’à 90 h de GPS en continu, 150 h en mode économie.</p><span class="mono">90 H · 150 H</span></div>
+   <div class="ch" data-a=".84" data-b="1.01"><h2>Fond à capteurs</h2><p>Quatre capteurs collés à la peau pour suivre l’effort, l’altitude et la météo.</p><span class="mono">4 CAPTEURS</span></div>
+  </div>
+  <div class="idx mono" id="idx" aria-hidden="true">
+   <div data-a=".52" data-b=".62"><i></i><span>01 VERRE</span></div>
+   <div data-a=".62" data-b=".72"><i></i><span>02 ÉCRAN</span></div>
+   <div data-a=".72" data-b=".84"><i></i><span>03 BATTERIE</span></div>
+   <div data-a=".84" data-b=".98"><i></i><span>04 CAPTEURS</span></div>
+  </div>
+  <div class="load mono" id="load">CHARGEMENT DU FILM…</div>
+ </div>
+</section>
+
+<section class="sec" id="points">
+ <div class="wrap">
+  <div class="two" style="align-items:end">
+   <h2>L’essentiel</h2>
+   <p class="lede" style="margin:0">Pensée pour les courses qui se comptent en nuits plutôt qu’en heures. Peu de fonctions, toutes utiles quand la fatigue arrive.</p>
+  </div>
+  <div class="bento">
+   <div class="tile w2"><img src="../assets/b_cote.jpg" alt="La montre de profil, bouton orange et lunette crantée" loading="lazy"><div class="t"><b>90<small>h</small></b><span class="mono">EN COURSE · GPS STANDARD</span></div></div>
+   <div class="tile"><img src="../assets/b_poignet.jpg" alt="La montre portée au poignet" loading="lazy"><div class="t"><b>58<small>g</small></b><span class="mono">AVEC LE BRACELET NYLON</span></div></div>
+   <div class="tile"><img src="../assets/p_ecran.jpg" alt="Écran de la montre en plein jour" loading="lazy"><div class="t"><b>1,4<small>″</small></b><span class="mono">ÉCRAN TOUJOURS ALLUMÉ</span></div></div>
+   <div class="tile"><img src="../assets/b_profil.jpg" alt="Le boîtier vu de côté, fond noir à capteurs" loading="lazy"><div class="t"><b>13,9<small>mm</small></b><span class="mono">ÉPAISSEUR DU BOÎTIER</span></div></div>
+   <div class="tile w2"><img src="../assets/b_eclate.jpg" alt="La montre démontée en couches, le fond à capteurs allumé en vert" loading="lazy"><div class="t"><b>4<small>capteurs</small></b><span class="mono">CARDIO · BAROMÈTRE · BOUSSOLE · THERMOMÈTRE</span></div></div>
+   <div class="tile"><img src="../assets/p_pluie.jpg" alt="Main gantée sur le bouton orange sous la pluie" loading="lazy"><div class="t"><b>10<small>ATM</small></b><span class="mono">PLUIE · GUÉS · NAGE</span></div></div>
+  </div>
+  <div class="strip">
+   <div><span class="mono">BI-FRÉQUENCE</span><p>Une position qui ne décroche pas sous les sapins ni au fond des gorges.</p></div>
+   <div><span class="mono">CARTES HORS LIGNE</span><p>Toute la région dans la montre, pour courir loin de tout réseau.</p></div>
+   <div><span class="mono">TITANE GRADE 5</span><p>Brossé à la main, avec une lunette qui dépasse l’écran pour le protéger.</p></div>
+   <div><span class="mono">−20 / +50 °C</span><p>Une plage de fonctionnement pensée pour les nuits d’altitude.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="configurer" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="two" style="align-items:end">
+   <div><span class="mono or">ATELIER 3D</span><h2 style="margin-top:12px">Fais-la tourner, ouvre-la, compose-la</h2></div>
+   <p class="lede" style="margin:0">Glisse pour la faire tourner, fais défiler pour zoomer, touche un point orange pour découvrir une pièce. La touche B affiche le plan technique.</p>
+  </div>
+  <div class="studio">
+   <div class="stage3d" id="stage3d">
+    <div class="hs3wrap" id="hs3d"></div>
+    <span class="drag mono" aria-hidden="true">GLISSER · ZOOMER · TOUCHER</span>
+    <div class="hcard3" id="hcard3d" hidden><button class="x" type="button" aria-label="Fermer la fiche">×</button><span class="mono or"></span><h3></h3><p></p></div>
+    <div class="fallback3"><svg id="csvg" viewBox="0 0 300 520" role="img" aria-label="Aperçu de ta configuration"></svg></div>
+    <div class="views3" id="views3d" role="group" aria-label="Vues de la montre">
+     <button type="button" data-v="trois" aria-pressed="true">Trois-quarts</button><button type="button" data-v="face" aria-pressed="false">Face</button><button type="button" data-v="profil" aria-pressed="false">Profil</button><button type="button" data-v="dos" aria-pressed="false">Dos</button><button type="button" data-v="eclate" aria-pressed="false">Éclatée</button>
+    </div>
+   </div>
+   <div class="panel3">
+    <div class="opt only3d"><label for="xpl" class="mono">ÉCARTER LES PIÈCES</label><input type="range" id="xpl" min="0" max="1" step="0.01" value="0"></div>
+    <button class="bpb only3d" id="bp3d" type="button" aria-pressed="false">Plan technique <span class="mono">B</span></button>
+    <div class="opt"><span class="mono">FINITION DU BOÎTIER</span><div class="sw" id="cfin"></div></div>
+    <div class="opt"><span class="mono">BRACELET</span><div class="sw" id="cstr"></div></div>
+    <div class="opt"><span class="mono">BOUTON DE RETOUR</span><div class="sw" id="cbtn"></div></div>
+    <div class="sum"><div><span class="mono" style="color:var(--mute)" id="cname">CRÊTE ULTRA</span><br><b id="cprice">649 €</b></div><a class="btn or" href="#precommande">Précommander cette version</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+<section class="sec" id="demonter" style="padding-top:0">
+ <div class="wrap">
+  <span class="mono or">DÉMONTE-LA</span>
+  <h2 style="margin-top:12px">Pièce par pièce</h2>
+  <div class="hsx">
+   <div class="hs" id="hs">
+    <img src="../assets/b_eclate.jpg" alt="La montre démontée en couches au-dessus d’un alpage" loading="lazy">
+   </div>
+   <div class="hcard" aria-live="polite">
+    <span class="mono or" id="hn">01 / 07</span>
+    <h3 id="ht"></h3>
+    <p id="hd"></p>
+    <ul class="hlist" id="hl"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bleed" aria-label="Sur le terrain">
+ <img src="../assets/p_eboulis.jpg" alt="Un coureur monte un pierrier gris sous les nuages, la montre au poignet au premier plan" loading="lazy">
+ <span class="tag mono">PIERRIER · KM 38 · 2 410 M</span>
+ <div class="say"><h2>Faite pour la deuxième nuit</h2><p>Une montre qu’on oublie au poignet pendant cent kilomètres et qu’on retrouve chaque fois qu’on en a besoin.</p></div>
+</section>
+
+<section class="sec" id="ecran">
+ <div class="wrap two">
+  <div>
+   <span class="mono or">ÉCRAN</span>
+   <h2 style="margin-top:12px">Un écran qui ne s’éteint pas</h2>
+   <p class="lede">Il renvoie la lumière du jour au lieu de lutter contre elle : en plein midi sur un glacier, il reste parfaitement lisible. À la frontale, un éclairage rouge garde ta vision de nuit intacte.</p>
+   <div class="specs3">
+    <div><span class="mono">1,4 POUCE</span><p>Couleur, toujours allumé</p></div>
+    <div><span class="mono">MODE ROUGE</span><p>Pour courir à la frontale</p></div>
+    <div><span class="mono">SAPHIR</span><p>Plat, antireflet deux faces</p></div>
+   </div>
+  </div>
+  <figure class="pic" style="margin:0"><img src="../assets/p_ecran.jpg" alt="Gros plan de la montre au poignet, écran lisible en plein jour" loading="lazy"><figcaption class="mono">PAGE DE COURSE, EN PLEIN JOUR</figcaption></figure>
+ </div>
+</section>
+
+
+<section class="sec" id="poignet" style="padding-top:0">
+ <div class="wrap wr">
+  <div>
+   <span class="mono or">À TON POIGNET</span>
+   <h2 style="margin-top:12px">Est-elle faite pour ton poignet ?</h2>
+   <p class="lede">Mesure ton tour de poignet avec un mètre de couturière, juste au-dessus de l’os, puis règle le curseur.</p>
+   <label for="wrist" class="mono" style="display:block;margin-top:24px;color:var(--mute)">TOUR DE POIGNET : <b id="wv" style="color:var(--ink)">17 cm</b></label>
+   <input type="range" id="wrist" min="13" max="23" step="0.5" value="17">
+   <p class="adv" id="adv" role="status"></p>
+  </div>
+  <div class="wbox"><svg id="wsvg" viewBox="0 0 400 260" role="img" aria-label="La montre à l’échelle de ton poignet, vue de dessus"></svg></div>
+ </div>
+</section>
+
+<section class="sec" id="autonomie" style="background:var(--bg2)">
+ <div class="wrap">
+  <span class="mono or">AUTONOMIE</span>
+  <h2 style="margin-top:12px">Assez pour aller au bout</h2>
+  <p class="lede">Un 50 km ne demande pas la même chose qu’un 170 km. Fais le calcul pour ta prochaine course.</p>
+  <div class="calc">
+   <div class="modes" id="modes"></div>
+   <div class="panel">
+    <h3>Combien te restera-t-il à l’arrivée ?</h3>
+    <span class="mono" style="color:var(--mute)">COURSE</span>
+    <div class="seg" id="races" role="group" aria-label="Course"></div>
+    <label for="hrs" class="mono">TEMPS DE COURSE : <b id="hv" style="color:var(--ink)">20 h</b></label>
+    <input type="range" id="hrs" min="2" max="60" step="1" value="20">
+    <span class="mono" style="color:var(--mute)">MODE</span>
+    <div class="seg" id="msel" role="group" aria-label="Mode"></div>
+    <div class="res"><b id="pct">78 %</b><span id="rtxt">de batterie à l’arrivée</span></div>
+    <div class="gauge"><i id="gbar"></i></div>
+    <div class="warn" id="warn" role="status"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<section class="sec" id="simulation">
+ <div class="wrap">
+  <span class="mono or">SIMULATION</span>
+  <h2 style="margin-top:12px">170 km, 10 000 m D+, 40 heures</h2>
+  <p class="lede">Fais avancer la course et regarde ce que la montre fait pour toi, de la ligne de départ à l’arrivée.</p>
+  <div class="sim">
+   <div class="simg" id="simg">
+    <div class="vtabs only3d" role="group" aria-label="Affichage du parcours"><button type="button" data-t="p" aria-pressed="true">Profil</button><button type="button" data-t="t" aria-pressed="false">Terrain 3D</button></div>
+    <div class="terrain" id="terrain3d" role="img" aria-label="Le parcours en 3D sur le relief, avec ta position"></div>
+    <div class="fig" id="simfig"><svg id="simsvg" role="img" aria-label="Profil de la course de 170 km avec ta position"></svg></div>
+    <div class="ctrl">
+     <button class="play" id="play" type="button" aria-label="Lancer la simulation"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="pic" d="M4 2 L14 8 L4 14Z" fill="currentColor"/></svg></button>
+     <label for="simh" class="mono" style="color:var(--mute);white-space:nowrap">HEURE <b id="simhv" style="color:var(--ink)">0 h</b></label>
+     <input type="range" id="simh" min="0" max="40" step="0.25" value="0">
+    </div>
+   </div>
+   <div class="sims">
+    <div class="kv">
+     <div><b id="sk">0</b><span class="mono">KM</span></div>
+     <div><b id="sa">0</b><span class="mono">ALTITUDE, M</span></div>
+     <div><b id="sd">0</b><span class="mono">D+, M</span></div>
+     <div><b id="sb">100 %</b><span class="mono">BATTERIE</span></div>
+    </div>
+    <div class="ev" id="sev" role="status"></div>
+    <ul class="log" id="slog"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="ecrans">
+ <div class="wrap face">
+  <div>
+   <span class="mono or">PAGES DE COURSE</span>
+   <h2 style="margin-top:12px">Ce qu’elle te montre</h2>
+   <p class="lede">On passe d’une page à l’autre avec les boutons, sans retirer ses gants. Choisis-en une pour la voir sur le cadran.</p>
+   <div class="tabs" role="tablist" aria-label="Pages de la montre" id="ftabs">
+    <button role="tab" aria-selected="true" data-p="carte"><span class="mono">01</span>Carte<span class="d">La trace sur fond topographique, avec une vibration à l’approche de chaque intersection et une alerte si tu t’en écartes.</span></button>
+    <button role="tab" aria-selected="false" data-p="profil"><span class="mono">02</span>Profil<span class="d">Où tu en es dans la montée, ce qu’il reste à grimper et la raideur de la suite.</span></button>
+    <button role="tab" aria-selected="false" data-p="cardio"><span class="mono">03</span>Cardio<span class="d">Ton pouls en grand, ta zone d’effort et une alerte si tu montes trop vite.</span></button>
+    <button role="tab" aria-selected="false" data-p="batterie"><span class="mono">04</span>Batterie<span class="d">Les heures qu’il te reste dans le mode actif, mises à jour en continu.</span></button>
+   </div>
+  </div>
+  <div class="dial" id="dial" role="img" aria-label="Cadran de la montre affichant la page choisie"><svg id="dsvg" viewBox="0 0 400 400"></svg></div>
+ </div>
+</section>
+
+<section class="sec" id="capteurs" style="padding-top:0">
+ <div class="wrap">
+  <span class="mono or">CAPTEURS</span>
+  <h2 style="margin-top:12px">Ce qu’elle mesure</h2>
+  <p class="lede">Quatre capteurs, chacun avec sa page, que tu ajoutes ou retires de ta course.</p>
+  <div class="sens" id="sens"></div>
+ </div>
+</section>
+
+<section class="bleed" id="navigation" aria-label="Ravitaillement">
+ <img src="../assets/p_ravito.jpg" alt="Au ravitaillement de nuit, un coureur couvert de boue regarde sa montre" loading="lazy" style="object-position:50% 40%">
+ <span class="tag mono">RAVITO · KM 112 · 03:42</span>
+ <div class="say"><h2>Il sait où est le prochain ravito</h2><p>Cartes hors ligne, alerte hors parcours, et le chemin du retour recalculé sur ta propre trace.</p></div>
+</section>
+
+<section class="sec" id="telephone">
+ <div class="wrap two" style="align-items:start">
+  <div class="acc">
+   <span class="mono or">TÉLÉPHONE ET APPLI</span>
+   <h2 style="margin:12px 0 28px">Elle se connecte à ton téléphone</h2>
+   <details open><summary>Préparer une course</summary><p>Ouvre le parcours de ta course dans l’appli, note où tu veux manger et à quelle heure tu dois passer : la montre te dira si tu es en avance ou en retard.</p></details>
+   <details><summary>Envoyer une trace</summary><p>Appairage Bluetooth avec l’appli Crête, sur iPhone et Android. La trace part vers la montre en quelques secondes.</p></details>
+   <details><summary>Cartes</summary><p>Télécharge les cartes topographiques de la région avant de partir. Elles restent dans la montre, sans réseau.</p></details>
+   <details><summary>Exporter tes activités</summary><p>Ta sortie rejoint l’appli dès la fin de la course, et s’exporte en fichiers GPX et FIT vers tes autres applis.</p></details>
+   <details><summary>Notifications et mises à jour</summary><p>Appels et messages au poignet si tu le souhaites. Les nouvelles fonctions s’installent depuis le téléphone.</p></details>
+  </div>
+  <figure class="pic" style="margin:0"><img src="../assets/p_table.jpg" alt="La montre posée à côté d’un téléphone affichant une carte, sur une table de refuge" loading="lazy"><figcaption class="mono">AU REFUGE, LE PARCOURS PART VERS LA MONTRE</figcaption></figure>
+ </div>
+</section>
+
+
+
+
+<section class="sec" id="comparer">
+ <div class="wrap">
+  <span class="mono or">COMPARER</span>
+  <h2 style="margin-top:12px">Trail ou Ultra</h2>
+  <p class="lede">Deux montres, une même philosophie. L’Ultra va plus loin, plus longtemps.</p>
+  <div class="cmp">
+   <table>
+    <thead><tr><th></th><th>Crête Trail</th><th class="us">Crête Ultra</th></tr></thead>
+    <tbody>
+     <tr><th>Prix</th><td>449 €</td><td class="us">649 €</td></tr>
+     <tr><th>Boîtier</th><td>Polymère renforcé, 45 mm</td><td class="us">Titane grade 5, 47 mm</td></tr>
+     <tr><th>Verre</th><td>Minéral renforcé</td><td class="us">Saphir</td></tr>
+     <tr><th>Poids</th><td>49 g</td><td class="us">58 g</td></tr>
+     <tr><th>GPS standard</th><td>Jusqu’à 50 h</td><td class="us">Jusqu’à 90 h</td></tr>
+     <tr><th>Mode économie</th><td>Jusqu’à 80 h</td><td class="us">Jusqu’à 150 h</td></tr>
+     <tr><th>Cartes hors ligne</th><td>Oui</td><td class="us">Oui</td></tr>
+     <tr><th>Mode nuit rouge</th><td>Non</td><td class="us">Oui</td></tr>
+     <tr><th>Baromètre</th><td>Oui</td><td class="us">Oui</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="bleed" aria-label="Arête">
+ <img src="../assets/p_arete.jpg" alt="Un coureur seul sur une arête herbeuse entre deux vallées" loading="lazy">
+ <span class="tag mono">ARÊTE · KM 141 · 2 120 M</span>
+ <div class="say"><h2>Testée là où elle va servir</h2><p>De −20 à +50 °C, chutes répétées d’1,5 m sur la roche, boutons testés couverts de boue.</p></div>
+</section>
+
+
+<section class="sec" id="terrain">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+   <div><span class="mono or">SUR LE TERRAIN</span><h2 style="margin-top:12px">Carnet de course</h2></div>
+   <div class="gnav"><button type="button" id="gp" aria-label="Photo précédente">←</button><button type="button" id="gn" aria-label="Photo suivante">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galerie de photos de terrain">
+   <figure><img src="../assets/p_eboulis.jpg" alt="Montée dans un pierrier, la montre au poignet" loading="lazy"><figcaption class="mono"><span>PIERRIER</span><span>KM 38</span></figcaption></figure>
+   <figure><img src="../assets/p_pluie.jpg" alt="Bouton orange pressé sous la pluie avec une mitaine" loading="lazy"><figcaption class="mono"><span>AVERSE</span><span>KM 57</span></figcaption></figure>
+   <figure><img src="../assets/p_ecran.jpg" alt="L’écran de la montre en plein jour" loading="lazy"><figcaption class="mono"><span>PAGE DE COURSE</span><span>KM 74</span></figcaption></figure>
+   <figure><img src="../assets/p_ravito.jpg" alt="Ravitaillement de nuit, avant-bras couvert de boue" loading="lazy"><figcaption class="mono"><span>RAVITO DE NUIT</span><span>KM 112</span></figcaption></figure>
+   <figure><img src="../assets/p_arete.jpg" alt="Coureur seul sur une arête au-dessus des nuages" loading="lazy"><figcaption class="mono"><span>ARÊTE</span><span>KM 141</span></figcaption></figure>
+   <figure><img src="../assets/p_table.jpg" alt="La montre et un téléphone sur une table de refuge" loading="lazy"><figcaption class="mono"><span>REFUGE, LE LENDEMAIN</span><span>KM 170</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="specs">
+ <div class="wrap">
+  <span class="mono or">FICHE TECHNIQUE</span>
+  <h2 style="margin-top:12px">Caractéristiques</h2>
+  <div class="st">
+   <div>
+    <h3>Boîtier</h3>
+    <table>
+     <tr><th>Matériau</th><td>Titane grade 5 brossé</td></tr>
+     <tr><th>Diamètre</th><td>47 mm</td></tr>
+     <tr><th>Épaisseur</th><td>13,9 mm</td></tr>
+     <tr><th>Poids</th><td>58 g, bracelet compris</td></tr>
+     <tr><th>Verre</th><td>Saphir, antireflet deux faces</td></tr>
+     <tr><th>Étanchéité</th><td>10 ATM</td></tr>
+    </table>
+    <h3>Écran</h3>
+    <table>
+     <tr><th>Type</th><td>Transflectif couleur, toujours allumé</td></tr>
+     <tr><th>Taille</th><td>1,4 pouce</td></tr>
+     <tr><th>De nuit</th><td>Trois niveaux, mode rouge</td></tr>
+    </table>
+   </div>
+   <div>
+    <h3>Autonomie</h3>
+    <table>
+     <tr><th>GPS bi-fréquence</th><td>Jusqu’à 40 h</td></tr>
+     <tr><th>GPS standard</th><td>Jusqu’à 90 h</td></tr>
+     <tr><th>Mode économie</th><td>Jusqu’à 150 h</td></tr>
+     <tr><th>Usage quotidien</th><td>Jusqu’à 24 jours</td></tr>
+    </table>
+    <h3>Capteurs et connexion</h3>
+    <table>
+     <tr><th>Positionnement</th><td>GPS bi-fréquence, multi-constellation</td></tr>
+     <tr><th>Capteurs</th><td>Cardio optique, baromètre, boussole, thermomètre</td></tr>
+     <tr><th>Connexion</th><td>Bluetooth, appli iOS et Android</td></tr>
+     <tr><th>Stockage</th><td>Cartes et parcours hors ligne</td></tr>
+     <tr><th>Dans la boîte</th><td>Montre, câble magnétique USB-C, guide</td></tr>
+    </table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+ <div class="wrap two acc" style="align-items:start">
+  <div><span class="mono or">QUESTIONS</span><h2 style="margin-top:12px">Avant de commander</h2></div>
+  <div>
+   <details><summary>Faut-il un téléphone pour courir avec ?</summary><p>Non. Le GPS, les cartes et les capteurs fonctionnent seuls. Le téléphone sert à envoyer tes parcours et à récupérer tes sorties.</p></details>
+   <details><summary>Le bracelet est-il interchangeable ?</summary><p>Oui, grâce à des barrettes à ressort standard de 22 mm.</p></details>
+   <details><summary>Fonctionne-t-elle avec iPhone et Android ?</summary><p>Oui, l’appli Crête est disponible sur les deux.</p></details>
+   <details><summary>Quand sera-t-elle livrée ?</summary><p>Les dates seront annoncées à l’ouverture des précommandes. Laisse ton e-mail plus bas pour être prévenu.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec cta" id="precommande">
+ <div class="wrap ctaRow">
+  <div><h2>Précommande<br><span id="ctap">649 €</span></h2><p>Ouverture le 15 janvier 2027 à 10 h. Laisse ton e-mail : tu seras prévenu.</p><div class="cd mono" id="cd" aria-label="Temps restant avant l’ouverture"></div></div>
+  <div>
+   <form id="f" novalidate>
+    <label for="mail">Ton e-mail</label>
+    <input id="mail" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+    <button class="btn" type="submit">Me prévenir</button>
+   </form>
+   <div id="ok" role="status" aria-live="polite"></div>
+   <ul class="trust mono"><li>PRIX TTC</li><li>LIVRAISON OFFERTE</li><li>RETOUR 30 JOURS</li><li>GARANTIE 2 ANS</li></ul>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><b>Crête Ultra</b><a href="#film">Aperçu</a><a href="#points">Points forts</a><a href="#ecrans">Écrans</a></div>
+   <div><b>Technique</b><a href="#autonomie">Autonomie</a><a href="#simulation">Simulation</a><a href="#capteurs">Capteurs</a><a href="#specs">Fiche technique</a></div>
+   <div><b>Choisir</b><a href="#poignet">À ton poignet</a><a href="#configurer">Atelier 3D</a><a href="#comparer">Comparer</a><a href="#telephone">Téléphone et appli</a></div>
+   <div><b>Aide</b><a href="#faq">Questions</a><a href="#precommande">Précommande</a></div>
+  </div>
+  <div class="legal"><span>© 2026 CRÊTE · Montre GPS d’ultra-trail</span><span>Produit fictif : caractéristiques, prix, conditions et photos de terrain sont des exemples générés pour la maquette.</span></div>
+ </div>
+</footer>
+
+<div class="buy" aria-label="Achat">
+ <div class="wrap">
+  <div class="nm">Crête Ultra <span id="bconf">· Titane brossé · Nylon blanc cassé</span></div>
+  <div class="rt"><span class="pr" id="bprice">649 €</span><a class="btn or" href="#precommande">Précommander</a></div>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NB=' ';
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/ |\s/g,NB);
+/* --- film --- */
+const film=$('film'),v=$('v'),poster=$('poster'),load=$('load'),big=$('big'),hero=$('hero'),idx=$('idx');
+const chs=[...document.querySelectorAll('.ch')],segs=[...idx.children];
+let ready=false,cur=0;
+const progress=()=>{const r=film.getBoundingClientRect();const span=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/span))};
+const ui=p=>{
+ big.classList.toggle('dim',p>.2);hero.classList.toggle('dim',p>.26);
+ idx.classList.toggle('on',p>.48);
+ for(const c of chs)c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b);
+ for(const s of segs){const a=+s.dataset.a,b=+s.dataset.b;s.firstChild.style.width=(Math.min(1,Math.max(0,(p-a)/(b-a)))*100)+'%'}
+};
+/* --- telemetry + altitude line --- */
+const prof=[];for(let i=0;i<=100;i++){const x=i/100;prof.push(1240+900*Math.sin(x*Math.PI*1.1)+380*Math.sin(x*Math.PI*5.3)+200*Math.sin(x*Math.PI*11))}
+const pmin=Math.min(...prof),pmax=Math.max(...prof);
+const alt=$('alt');
+const py=a=>(14-(a-pmin)/(pmax-pmin)*12).toFixed(2);
+alt.innerHTML=`<path d="M${prof.map((a,i)=>(i*10)+' '+py(a)).join(' L')}" fill="none" stroke="#3a3d42" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path id="altp" fill="none" stroke="#ff5b14" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="altd" r="3" fill="#ff5b14"/>`;
+const altp=$('altp'),altd=$('altd');
+let lastPage=-1;
+const tele=()=>{
+ const H=document.documentElement.scrollHeight-innerHeight;const q=Math.min(1,Math.max(0,scrollY/H));
+ if(Math.abs(q-lastPage)<.0005)return;lastPage=q;
+ const n=Math.round(q*100);
+ altp.setAttribute('d','M'+prof.slice(0,n+1).map((a,i)=>(i*10)+' '+py(a)).join(' L'));
+ altd.setAttribute('cx',n*10);altd.setAttribute('cy',py(prof[n]));
+ let dp=0;for(let i=1;i<=n;i++){const d=prof[i]-prof[i-1];if(d>0)dp+=d}
+ $('tk').textContent=(q*171).toFixed(0);$('ta').textContent=fmt(prof[n]);$('td').textContent=fmt(dp);
+ const mins=360+q*40*60;$('tt').textContent=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(Math.floor(mins%60)).padStart(2,'0');
+ const ids=['film','points','simulation','configurer','specs'];const links=[...$('navl').children];
+ let on=0;ids.forEach((id,i)=>{const el=$(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)on=i});
+ links.forEach((a,i)=>a.classList.toggle('on',i===on));
+};
+const tick=()=>{const t=progress();cur+=(t-cur)*.18;if(Math.abs(t-cur)<.0005)cur=t;ui(cur);tele();
+ if(ready&&v.duration){const ct=cur*(v.duration-.05);if(Math.abs(v.currentTime-ct)>.01)v.currentTime=ct}
+ requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+(async()=>{
+ try{const res=await fetch('../assets/montre_scroll3.mp4');const total=+res.headers.get('Content-Length')||0;const rd=res.body.getReader();let got=0;const ch=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;
+   load.textContent=total?'CHARGEMENT DU FILM… '+Math.round(got/total*100)+NB+'%':'CHARGEMENT DU FILM… '+(got/1048576).toFixed(1).replace('.',',')+NB+'MO'}
+  v.src=URL.createObjectURL(new Blob(ch,{type:'video/mp4'}));
+ }catch(e){v.src='../assets/montre_scroll3.mp4'}
+ v.addEventListener('loadeddata',()=>{ready=true;poster.style.opacity=0;load.textContent=''},{once:true});
+ v.load();
+})();
+
+/* --- battery calculator --- */
+const MODES=[{k:'max',n:'Bi-fréquence',d:'La trace la plus fidèle, pour les terrains piégeux.',h:40},{k:'std',n:'Standard',d:'Le bon réglage pour la plupart des courses.',h:90},{k:'eco',n:'Économie',d:'Moins de points GPS, pour tenir plusieurs nuits.',h:150}];
+const RACES=[{n:'50 km',h:8},{n:'100 km',h:20},{n:'170 km',h:40}];
+let mode='std';
+$('modes').innerHTML=MODES.map(m=>`<div class="mode"><b>${m.n}</b><p>${m.d}</p><span class="h">${m.h}${NB}h</span></div>`).join('')+`<div class="mode"><b>Usage quotidien</b><p>Entre deux courses, sans GPS.</p><span class="h">24${NB}jours</span></div>`;
+$('msel').innerHTML=MODES.map(m=>`<button type="button" data-k="${m.k}" aria-pressed="${m.k===mode}">${m.n}</button>`).join('');
+$('races').innerHTML=RACES.map(r=>`<button type="button" data-h="${r.h}" aria-pressed="${r.h===20}">${r.n}</button>`).join('');
+const calc=()=>{
+ const h=+$('hrs').value,m=MODES.find(x=>x.k===mode);const left=Math.max(0,100-h/m.h*100);
+ $('hv').textContent=h+NB+'h';$('pct').textContent=Math.round(left)+NB+'%';$('gbar').style.width=left+'%';
+ $('rtxt').textContent=left>0?'de batterie à l’arrivée':'la batterie est vide avant l’arrivée';
+ $('warn').textContent=left<15?(left>0?'Marge faible : passe en mode Économie pour cette course.':'Passe en mode Économie : la course dépasse '+m.h+NB+'h.'):'';
+ for(const b of $('races').children)b.setAttribute('aria-pressed',+b.dataset.h===h);
+};
+$('msel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('msel').children)x.setAttribute('aria-pressed',x===b);calc()});
+$('races').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hrs').value=b.dataset.h;calc()});
+$('hrs').addEventListener('input',calc);calc();
+
+/* --- watch face --- */
+const dsvg=$('dsvg');
+const bezel=(()=>{let s='';for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const x=200+Math.cos(a)*186,y=200+Math.sin(a)*186;s+=`<rect x="${(x-6).toFixed(1)}" y="${(y-9).toFixed(1)}" width="12" height="18" rx="2" fill="#8d8c87" transform="rotate(${(a*180/Math.PI+90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return s})();
+const shell=inner=>`<circle cx="200" cy="200" r="194" fill="#5c5b57"/>${bezel}<circle cx="200" cy="200" r="176" fill="#a6a59f"/><circle cx="200" cy="200" r="164" fill="#0b0d0e"/><rect x="385" y="250" width="16" height="44" rx="5" fill="#ff5b14"/>${inner}`;
+const T=(x,y,t,sz,c='#eeece6',w=500,anc='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono,monospace" font-size="${sz}" font-weight="${w}" text-anchor="${anc}">${t}</text>`;
+const topo=()=>{let s='';for(let k=0;k<9;k++){const r=30+k*16;s+=`<ellipse cx="${210+k*3}" cy="${190-k*2}" rx="${r*1.3}" ry="${r}" fill="none" stroke="#1f3a2c" stroke-width="1.2" transform="rotate(${-20+k*4} 200 200)"/>`}return s};
+let t0=performance.now();
+const PAGES={
+ carte:t=>{const p=Math.min(1,((t%6000)/6000));return `<clipPath id="cl"><circle cx="200" cy="200" r="160"/></clipPath><g clip-path="url(#cl)">${topo()}<path d="M120 300 C150 250,170 260,190 220 S230 160,260 140 S300 100,320 90" fill="none" stroke="#ff5b14" stroke-width="5" stroke-linecap="round"/><path d="M120 300 C150 250,170 260,190 220" fill="none" stroke="#eeece6" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p*130).toFixed(0)} 400"/></g><path d="M200 210 l-11 22 11-6 11 6z" fill="#eeece6"/>${T(200,118,'KM 96,8 · 6:12 /KM',13,'#9a9ca1')}<rect x="146" y="262" width="108" height="24" fill="#ff5b14"/>${T(200,279,'↰ À GAUCHE · 120 M',11,'#140a03',700)}${T(200,312,'RAVITO DANS 3,8 KM',11,'#9a9ca1')}`},
+ profil:t=>{const p=(t%7000)/7000;const left=Math.round(640-p*90);let pts='';for(let i=0;i<=40;i++){const x=110+i*4.5;const y=230-i*1.8-14*Math.sin(i/5);pts+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`}const ix=Math.round(p*30);const mx=110+ix*4.5,my=230-ix*1.8-14*Math.sin(ix/5);return `${T(200,120,'MONTÉE 3 / 7 · 2E NUIT',12,'#9a9ca1')}<path d="${pts} L290 250 L110 250Z" fill="#1d2a33"/><path d="${pts}" fill="none" stroke="#c9c8c2" stroke-width="2.5"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="7" fill="#ff5b14"/>${T(200,300,left,54,'#eeece6',500)}${T(258,300,'m',18,'#9a9ca1')}${T(200,326,'À GRIMPER · PENTE 11 %',11,'#9a9ca1')}`},
+ cardio:t=>{const bpm=Math.round(128+4*Math.sin(t/900));let ecg='';for(let i=0;i<=60;i++){const x=110+i*3;const ph=(i+t/60)%20;const y=ph<1?250:ph<2?200:ph<3?268:250;ecg+=`${i?'L':'M'}${x} ${y}`}return `${T(200,118,'ZONE 2 · FOND',12,'#9a9ca1')}<path d="M168 152 c-9-12-26-4-20 10 l20 20 20-20 c6-14-11-22-20-10z" fill="#ff5b14"/>${T(214,210,bpm,64,'#eeece6',500)}<path d="${ecg}" fill="none" stroke="#c9c8c2" stroke-width="2"/>${T(200,300,'BATTEMENTS PAR MINUTE',11,'#9a9ca1')}${T(200,322,'11:05 /KM · 22 H 17',13,'#eeece6')}`},
+ batterie:t=>{const pct=72;const a=pct/100*Math.PI*2;const x=200+130*Math.sin(a),y=200-130*Math.cos(a);return `<circle cx="200" cy="200" r="130" fill="none" stroke="#24272b" stroke-width="14"/><path d="M200 70 A130 130 0 ${pct>50?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#ff5b14" stroke-width="14" stroke-linecap="round"/>${T(200,215,pct+' %',56,'#eeece6',500)}${T(200,250,'STANDARD · 65 H RESTANTES',12,'#9a9ca1')}${T(200,150,'BATTERIE',12,'#9a9ca1')}`}
+};
+let page='carte';
+const drawDial=()=>{dsvg.innerHTML=shell(PAGES[page](performance.now()-t0));};
+const ftabs=$('ftabs');
+ftabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;t0=performance.now();for(const x of ftabs.children)x.setAttribute('aria-selected',x===b);drawDial()});
+ftabs.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const bs=[...ftabs.children];const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const j=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[j].click();bs[j].focus()});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dialVisible=false;new IntersectionObserver(es=>{dialVisible=es[0].isIntersecting}).observe($('dial'));
+const dialLoop=()=>{if(dialVisible&&!still)drawDial();setTimeout(()=>requestAnimationFrame(dialLoop),80)};
+drawDial();dialLoop();
+
+/* --- sensors --- */
+const SENS=[
+ {n:'Baromètre',d:'Te prévient quand la pression chute et qu’un orage approche.',v:996,u:'hPa',kind:'arc',p:.48},
+ {n:'Cardio optique',d:'Mesuré au poignet, ou avec une ceinture si tu préfères.',v:128,u:'bpm',kind:'ecg'},
+ {n:'Boussole',d:'Juste même quand le poignet n’est pas à plat.',v:47,u:'°',kind:'needle'},
+ {n:'Altimètre',d:'Calé sur le GPS et la pression atmosphérique.',v:2120,u:'m',kind:'peak'}];
+const sv=s=>{const big=`<text x="100" y="118" text-anchor="middle" fill="#eeece6" font-family="JetBrains Mono,monospace" font-size="34">${fmt(s.v)}</text><text x="100" y="140" text-anchor="middle" fill="#9a9ca1" font-family="JetBrains Mono,monospace" font-size="12">${s.u}</text>`;
+ const ring=`<circle cx="100" cy="100" r="86" fill="#0b0d0e" stroke="#2a2d32" stroke-width="2"/>`;
+ if(s.kind==='arc'){const a=-Math.PI*.75+s.p*Math.PI*1.5;return ring+`<path d="M${100+70*Math.cos(-Math.PI*1.25)} ${100+70*Math.sin(-Math.PI*1.25)} A70 70 0 1 1 ${100+70*Math.cos(Math.PI*.25)} ${100+70*Math.sin(Math.PI*.25)}" fill="none" stroke="#2a2d32" stroke-width="6"/><circle cx="${(100+70*Math.cos(a-Math.PI/2)).toFixed(1)}" cy="${(100+70*Math.sin(a-Math.PI/2)).toFixed(1)}" r="6" fill="#ff5b14"/>`+big}
+ if(s.kind==='ecg')return ring+`<path d="M40 150 L80 150 L88 132 L96 166 L104 140 L112 150 L160 150" fill="none" stroke="#ff5b14" stroke-width="2.5"/>`+big.replace('y="118"','y="104"').replace('y="140"','y="124"');
+ if(s.kind==='needle')return ring+`<g transform="rotate(${s.v} 100 100)"><path d="M100 26 L106 100 L94 100Z" fill="#ff5b14"/><path d="M100 174 L106 100 L94 100Z" fill="#5c5b57"/></g><circle cx="100" cy="100" r="30" fill="#0b0d0e"/><text x="100" y="106" text-anchor="middle" fill="#eeece6" font-family="JetBrains Mono,monospace" font-size="18">${s.v}°</text><text x="100" y="40" text-anchor="middle" fill="#9a9ca1" font-family="JetBrains Mono,monospace" font-size="12">N</text>`;
+ return ring+`<path d="M30 160 L70 110 L95 130 L125 75 L170 160Z" fill="#1d2a33"/><circle cx="125" cy="75" r="5" fill="#ff5b14"/>`+big.replace('y="118"','y="58"').replace('y="140"','y="176"')};
+$('sens').innerHTML=SENS.map(s=>`<div class="sn"><svg viewBox="0 0 200 200" role="img" aria-label="${s.n} : ${fmt(s.v)} ${s.u}">${sv(s)}</svg><h3>${s.n}</h3><p>${s.d}</p></div>`).join('');
+
+/* --- form --- */
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();const m=$('mail'),ok=$('ok');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())){ok.textContent='Vérifie ton adresse e-mail.';m.focus();return}
+ ok.textContent='Noté sur cette page de démonstration : aucune inscription n’est envoyée.';m.value='';
+});
+
+/* --- night mode --- */
+const nb=$('night');
+nb.addEventListener('click',()=>{const on=nb.getAttribute('aria-pressed')!=='true';nb.setAttribute('aria-pressed',on);document.documentElement.classList.toggle('night',on)});
+
+/* --- hotspots --- */
+const HOT=[
+ {x:47,y:11,t:'Verre saphir',d:'Plat et à fleur de lunette. Il ne se raye ni sur la roche ni dans le sable des torrents.'},
+ {x:33,y:13,t:'Lunette crantée',d:'En titane, plus haute que le verre : c’est elle qui prend les coups quand tu poses la main.'},
+ {x:63,y:33,t:'Boîtier titane',d:'Grade 5, brossé à la main. Il pèse moins lourd que l’acier et ne craint pas la sueur.'},
+ {x:45,y:46,t:'Bouton orange',d:'Strié pour être trouvé à l’aveugle, même avec des gants. Une pression : retour au départ.'},
+ {x:53,y:57,t:'Carte et batterie',d:'La puce GPS bi-fréquence et la batterie qui tient jusqu’à 90 heures en course.'},
+ {x:47,y:65,t:'Fond à capteurs',d:'Les diodes du cardio optique, au contact de la peau, avec le baromètre et le thermomètre.'},
+ {x:73,y:87,t:'Bracelet nylon tissé',d:'Il sèche en quelques minutes et ne frotte pas après vingt heures de course.'}];
+const hs=$('hs'),hl=$('hl');
+hs.insertAdjacentHTML('beforeend',HOT.map((h,i)=>`<button class="dot" type="button" data-i="${i}" data-n="${i+1}" style="left:${h.x}%;top:${h.y}%" aria-label="${h.t}" aria-expanded="false"></button>`).join(''));
+hl.innerHTML=HOT.map((h,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><span class="mono">0${i+1}</span>${h.t}</button></li>`).join('');
+const pickHot=i=>{const h=HOT[i];$('hn').textContent=`0${i+1} / 0${HOT.length}`;$('ht').textContent=h.t;$('hd').textContent=h.d;
+ hs.querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-expanded',+b.dataset.i===i));hl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+hs.addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)pickHot(+b.dataset.i)});
+hl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickHot(+b.dataset.i)});
+pickHot(0);
+
+/* --- wrist --- */
+const wsvg=$('wsvg');
+const wrist=()=>{
+ const c=+$('wrist').value;const wmm=c*10/2.9;const sc=3.2;const W=400,H=260;
+ const ww=wmm*sc,watch=47*sc;
+ $('wv').textContent=String(c).replace('.',',')+NB+'cm';
+ wsvg.innerHTML=`<rect x="0" y="${H/2-ww/2}" width="${W}" height="${ww}" rx="${ww/2.4}" fill="#3a2c24"/><rect x="${W/2-28*sc/2}" y="0" width="${28*sc/1.2}" height="${H}" fill="#d8d3c6" opacity=".9"/><circle cx="${W/2}" cy="${H/2}" r="${watch/2}" fill="#8d8c87"/><circle cx="${W/2}" cy="${H/2}" r="${watch/2-8}" fill="#b9b8b2"/><circle cx="${W/2}" cy="${H/2}" r="${watch/2-15}" fill="#0b0d0e"/><rect x="${W/2+watch/2-2}" y="${H/2+12}" width="9" height="20" rx="3" fill="#ff5b14"/>
+ <line x1="${W-46}" y1="${H/2-ww/2}" x2="${W-46}" y2="${H/2+ww/2}" stroke="#eeece6" stroke-width="1.5"/><text x="${W-40}" y="${H/2+4}" fill="#eeece6" font-family="JetBrains Mono,monospace" font-size="12">${Math.round(wmm)}${NB}mm</text>
+ <text x="${W/2}" y="${H/2-watch/2-8}" fill="#9a9ca1" font-family="JetBrains Mono,monospace" font-size="12" text-anchor="middle">47${NB}mm</text>`;
+ let a;
+ if(c<15)a='<b>Le boîtier déborde un peu de ton poignet.</b> La Crête Trail, en 45 mm, sera plus confortable.';
+ else if(c<=18.5)a='<b>Ajustement idéal.</b> Le boîtier couvre ton poignet sans dépasser, le bracelet a de la marge.';
+ else if(c<=21)a='<b>Bonne tenue.</b> Le bracelet nylon s’ajuste jusqu’à 21 cm.';
+ else a='<b>Au-delà de 21 cm</b>, ajoute la rallonge de bracelet proposée avec la précommande.';
+ $('adv').innerHTML=a;
+};
+$('wrist').addEventListener('input',wrist);wrist();
+
+/* --- race simulation --- */
+const RH=40,RKM=170;
+const EVT=[[0,'Départ à 6 h. Le parcours est chargé depuis l’appli.'],[4.5,'Ravito 1 : douze minutes d’avance sur ton plan.'],[9,'Bifurcation dans 120 m : la montre vibre.'],[12.5,'La nuit tombe : l’écran passe en lumière rouge.'],[17,'La pression chute vite : alerte orage.'],[21,'Hors parcours : demi-tour guidé, 300 m perdus.'],[28,'Ravito de mi-course : rappel de manger.'],[36.5,'Deuxième nuit : mode rouge, frontale au minimum.'],[40,'Arrivée. Ta trace part vers l’appli.']];
+const night=h=>(h>=12.5&&h<23.5)||h>=36.5;
+const kmAt=h=>RKM*Math.pow(h/RH,1.08);
+const altAt=km=>{const x=km/RKM*100,i=Math.min(99,Math.floor(x)),f=x-i;return prof[i]+(prof[i+1]-prof[i])*f};
+const dpRaw=n=>{let d=0;for(let i=1;i<=n;i++){const v=prof[i]-prof[i-1];if(v>0)d+=v}return d};const DPK=10000/dpRaw(100);
+const dpTo=km=>dpRaw(Math.floor(km/RKM*100))*DPK;
+const slog=$('slog');slog.innerHTML=EVT.map(e=>`<li><span>${String(Math.floor(e[0])).padStart(2,'0')}:${e[0]%1?'30':'00'}</span>${e[1]}</li>`).join('');
+const simsvg=$('simsvg'),simfig=$('simfig');
+const drawSim=h=>{
+ const W=simfig.clientWidth,H=simfig.clientHeight,L=40,R=10,T=14,B=26;
+ const X=hh=>L+(W-L-R)*hh/RH,Y=a=>T+(H-T-B)*(1-(a-pmin)/(pmax-pmin));
+ let bands='';[[12.5,23.5],[36.5,40]].forEach(([a,b])=>bands+=`<rect x="${X(a)}" y="${T}" width="${X(b)-X(a)}" height="${H-T-B}" fill="#e23a1f" opacity=".08"/><text x="${X(a)+6}" y="${T+14}" fill="#e2593f" font-family="JetBrains Mono,monospace" font-size="11">NUIT</text>`);
+ let d='',dd='';for(let i=0;i<=160;i++){const hh=i/160*RH;const p=`${X(hh).toFixed(1)} ${Y(altAt(kmAt(hh))).toFixed(1)}`;d+=(i?' L':'M')+p;if(hh<=h)dd+=(i?' L':'M')+p}
+ const ticks=[0,10,20,30,40].map(t=>`<text x="${X(t)}" y="${H-6}" fill="#62656b" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">${t}${NB}h</text>`).join('');
+ const marks=EVT.slice(1,-1).map(e=>`<line x1="${X(e[0])}" x2="${X(e[0])}" y1="${H-B}" y2="${H-B-6}" stroke="${e[0]<=h?'#ff5b14':'#3a3d42'}" stroke-width="2"/>`).join('');
+ const cx=X(h),cy=Y(altAt(kmAt(h)));
+ simsvg.innerHTML=`${bands}<path d="${d} L${X(RH)} ${H-B} L${X(0)} ${H-B}Z" fill="#1c2329"/><path d="${d}" fill="none" stroke="#3a3d42" stroke-width="2"/><path d="${dd}" fill="none" stroke="#ff5b14" stroke-width="2.5"/>${marks}${ticks}<text x="4" y="${Y(pmax)+4}" fill="#62656b" font-family="JetBrains Mono,monospace" font-size="11">${fmt(pmax)}</text><text x="4" y="${Y(pmin)+4}" fill="#62656b" font-family="JetBrains Mono,monospace" font-size="11">${fmt(pmin)}</text><line x1="${cx}" x2="${cx}" y1="${T}" y2="${H-B}" stroke="#eeece6" stroke-width="1" stroke-dasharray="3 4"/><circle cx="${cx}" cy="${cy}" r="7" fill="#ff5b14" stroke="#0e0f11" stroke-width="3"/>`;
+};
+const sim=()=>{
+ const h=+$('simh').value,km=kmAt(h);
+ $('simhv').textContent=(h%1?h.toFixed(2).replace('.',','):h)+NB+'h';
+ $('sk').textContent=km.toFixed(km<10?1:0).replace('.',',');$('sa').textContent=fmt(altAt(km));$('sd').textContent=fmt(dpTo(km));
+ $('sb').textContent=Math.round(100-h/90*100)+NB+'%';
+ let cur=0;EVT.forEach((e,i)=>{if(h>=e[0])cur=i});
+ $('sev').innerHTML=`<span class="mono" style="color:${night(h)?'#e2593f':'var(--or)'}">${night(h)?'ÉCRAN ROUGE':'ÉCRAN JOUR'}</span><br>${EVT[cur][1]}`;
+ [...slog.children].forEach((li,i)=>{li.className=i<cur?'past':i===cur?'now':''});
+ drawSim(h);
+ window.dispatchEvent(new CustomEvent('crete:sim',{detail:h/RH}));
+};
+$('simh').addEventListener('input',sim);
+let playing=false,lastT=0;
+const pic=$('pic');
+const step=t=>{if(!playing)return;const dt=lastT?(t-lastT)/1000:0;lastT=t;const r=$('simh');let v=+r.value+dt*2.2;if(v>=RH){v=RH;playing=false;pic.setAttribute('d','M4 2 L14 8 L4 14Z');$('play').setAttribute('aria-label','Relancer la simulation')}r.value=v;sim();if(playing)requestAnimationFrame(step)};
+$('play').addEventListener('click',()=>{playing=!playing;lastT=0;
+ if(playing){if(+$('simh').value>=RH)$('simh').value=0;pic.setAttribute('d','M4 2 H7 V14 H4Z M9 2 H12 V14 H9Z');$('play').setAttribute('aria-label','Mettre en pause');requestAnimationFrame(step)}
+ else{pic.setAttribute('d','M4 2 L14 8 L4 14Z');$('play').setAttribute('aria-label','Reprendre la simulation')}});
+const simRo=new ResizeObserver(()=>drawSim(+$('simh').value));simRo.observe(simfig);
+sim();
+
+/* --- configurator --- */
+const FIN=[{k:'br',n:'Titane brossé',c:'#b9b8b2',b:'#8d8c87',p:0},{k:'nr',n:'Titane noir',c:'#3d3e41',b:'#2a2b2d',p:50}];
+const STR=[{k:'bc',n:'Nylon blanc cassé',c:'#d8d3c6',p:0},{k:'gr',n:'Nylon graphite',c:'#3f4246',p:0},{k:'or',n:'Nylon orange',c:'#e2652c',p:0},{k:'ti',n:'Maillons titane',c:'#a9a8a2',p:120}];
+const BTN=[{k:'or',n:'Orange',c:'#ff5b14',p:0},{k:'ti',n:'Titane',c:'#9f9e98',p:0}];
+const conf={fin:'br',str:'bc',btn:'or'};
+const swatches=(el,list,key)=>{el.innerHTML=list.map(o=>`<button type="button" data-k="${o.k}" aria-pressed="${conf[key]===o.k}"><i style="background:${o.c}"></i>${o.n}${o.p?` <span class="mono">+${o.p}${NB}€</span>`:''}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;conf[key]=b.dataset.k;for(const x of el.children)x.setAttribute('aria-pressed',x===b);drawCfg()})};
+swatches($('cfin'),FIN,'fin');swatches($('cstr'),STR,'str');swatches($('cbtn'),BTN,'btn');
+const drawCfg=()=>{
+ const f=FIN.find(o=>o.k===conf.fin),st=STR.find(o=>o.k===conf.str),bt=BTN.find(o=>o.k===conf.btn);
+ const links=st.k==='ti';
+ const strap=(y0,y1)=>links?Array.from({length:Math.floor((y1-y0)/22)},(_,i)=>`<rect x="96" y="${y0+i*22+1}" width="108" height="20" rx="4" fill="${st.c}" stroke="#6e6d68"/><line x1="150" y1="${y0+i*22+1}" x2="150" y2="${y0+i*22+21}" stroke="#7d7c77"/>`).join(''):`<rect x="96" y="${y0}" width="108" height="${y1-y0}" rx="10" fill="url(#weave)"/>`;
+ let teeth='';for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const x=150+Math.cos(a)*98,y=260+Math.sin(a)*98;teeth+=`<rect x="${(x-4).toFixed(1)}" y="${(y-6).toFixed(1)}" width="8" height="12" rx="1.5" fill="${f.b}" transform="rotate(${(a*180/Math.PI+90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+ $('csvg').innerHTML=`<defs><pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${st.c}"/><path d="M0 2H8M0 6H8" stroke="rgba(0,0,0,.12)" stroke-width="1.4"/><path d="M2 0V8M6 0V8" stroke="rgba(255,255,255,.08)" stroke-width="1"/></pattern><radialGradient id="cg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ ${strap(0,175)}${strap(345,520)}
+ <rect x="104" y="150" width="92" height="40" rx="8" fill="${f.c}"/><rect x="104" y="330" width="92" height="40" rx="8" fill="${f.c}"/>
+ <rect x="236" y="205" width="22" height="34" rx="6" fill="${f.b}"/><rect x="236" y="282" width="22" height="34" rx="6" fill="${bt.c}"/><rect x="42" y="205" width="22" height="34" rx="6" fill="${f.b}"/><rect x="42" y="282" width="22" height="34" rx="6" fill="${f.b}"/>
+ <circle cx="150" cy="260" r="104" fill="${f.b}"/>${teeth}<circle cx="150" cy="260" r="92" fill="${f.c}"/><circle cx="150" cy="260" r="80" fill="#0b0d0e"/>
+ <path d="M102 300 C120 270,135 280,148 255 S175 215,195 205" fill="none" stroke="#ff5b14" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="260" r="26" fill="none" stroke="#b5e04a" stroke-width="4" stroke-dasharray="110 60"/>
+ <circle cx="150" cy="260" r="92" fill="url(#cg)"/>`;
+ const price=649+f.p+st.p;const ps=fmt(price)+NB+'€';
+ $('cprice').textContent=ps;$('cname').textContent=('Crête Ultra · '+f.n+' · '+st.n).toUpperCase();
+ $('bprice').textContent=ps;$('ctap').textContent=ps;$('hprice').textContent=ps;
+ window.__creteCfg={case:f.c,bezel:f.b,strap:st.k==='ti'?'#a9a8a2':st.c,btnOrange:bt.k==='or'};
+ window.dispatchEvent(new CustomEvent('crete:cfg',{detail:window.__creteCfg}));$('bconf').textContent='· '+f.n+' · '+st.n;
+};
+drawCfg();
+
+/* --- gallery --- */
+const gal=$('gal');
+const gstep=dir=>{const f=gal.querySelector('figure');gal.scrollBy({left:dir*(f.getBoundingClientRect().width+10),behavior:still?'auto':'smooth'})};
+$('gp').addEventListener('click',()=>gstep(-1));$('gn').addEventListener('click',()=>gstep(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gstep(-1)}});
+
+/* --- countdown --- */
+const OPEN=new Date('2027-01-15T10:00:00+01:00');
+const cdEl=$('cd');
+const cd=()=>{let s=Math.max(0,Math.floor((OPEN-new Date())/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;
+ cdEl.innerHTML=[[d,'JOURS'],[h,'HEURES'],[m,'MINUTES'],[s,'SECONDES']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
+cd();setInterval(cd,1000);
+
+/* --- terrain tab --- */
+const simg=$('simg');
+simg.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;simg.classList.toggle('t3d',b.dataset.t==='t');for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);window.dispatchEvent(new CustomEvent('crete:sim',{detail:+$('simh').value/RH}))});
+
+/* --- 3D tilt on tiles --- */
+if(!still&&matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.tile').forEach(t=>{
+  t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(6px)`});
+  t.addEventListener('pointerleave',()=>{t.style.transform=''});
+ });
+}
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="watch3d.js"></script>
+<script>setTimeout(()=>{if(!document.documentElement.classList.contains('has3d'))document.documentElement.classList.add('no3d')},8000)</script>
+</body>
+</html>
