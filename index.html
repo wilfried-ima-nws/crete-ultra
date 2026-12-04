@@ -2,9 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Crête Ultra : page de lancement d’une montre GPS d’ultra-trail fictive, atelier 3D, film lu au défilement, simulation de course.">
-<meta property="og:title" content="Crête Ultra">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crête Ultra lancement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +138,9 @@ input[type=range]{width:100%;accent-color:var(--or);height:30px}
 .tabs button[aria-selected=true] .mono{color:var(--or)}
 .tabs button[aria-selected=true] span.d{display:block}
 .dial{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
-.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.dial{overflow:hidden}
+html{overflow-x:clip}
 /* sensors */
 .sens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
 .sn{background:var(--bg2);padding:18px 18px 20px}
@@ -314,6 +314,78 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
  .idx{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-aspect-ratio:1/1){.stage video,.stage img.poster{object-position:35% 50%}}
+
+/* ---- responsive : téléphone et tablette ---- */
+.buy{padding-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){
+ .nightb{margin-left:auto}
+ .hsx{grid-template-columns:minmax(0,1fr)}.hcard{margin-top:12px}
+}
+@media(max-width:600px){
+ nav.top .wrap{gap:10px;min-height:52px}
+ .brand span,.navb{display:none}
+ .nightb{min-height:34px;padding:0 12px;font-size:12px}
+ h2{font-size:clamp(30px,8.6vw,44px)}
+ .ch h2,.bleed .say h2{font-size:clamp(30px,9vw,44px)}
+ .cta h2{font-size:clamp(36px,10.4vw,60px)}
+ .hero{bottom:84px;right:max(4vw,16px)}
+ .hero h1{font-size:clamp(28px,8vw,36px)}
+ .chap{right:max(4vw,16px);bottom:150px}.ch{width:100%}
+ .idx{bottom:66px}.idx div{padding:6px 8px;font-size:10px}
+ .big{top:64px}
+ .lede{font-size:16px}
+ .tile{min-height:220px}.tile b{font-size:clamp(48px,14vw,72px)}
+ .bento{gap:8px}
+ .strip{grid-template-columns:minmax(0,1fr);gap:14px}
+ .bleed{height:min(78svh,640px)}
+ .bleed .say{bottom:28px;right:max(4vw,16px)}
+ .stage3d{height:min(68svh,480px)}
+ .views3 button{min-height:36px;padding:0 11px;font-size:12px}
+ .hcard3{bottom:58px;left:10px;max-width:calc(100% - 20px)}
+ .drag{display:none}
+ .sw button{min-height:44px;padding:0 12px 0 6px;font-size:13px}
+ .sum b{font-size:44px}
+ .sum .btn{width:100%;justify-content:center}
+ .calc{margin-top:28px}
+ .mode .h{font-size:24px}
+ .res b{font-size:64px}
+ .seg button{flex:1 1 auto}
+ .kv b{font-size:28px}
+ .simg,.sims{padding:14px}
+ .simg .fig,.terrain{height:240px}
+ .ctrl{gap:10px}
+ .dial{max-width:340px}
+ .tabs button{padding:12px 0}
+ .sn{padding:14px}
+ .cmp table{min-width:0}
+ .cmp th,.cmp td{font-size:13px;padding:10px 8px 10px 0}
+ .cmp tbody th{width:30%}
+ .cmp thead th{font-size:17px}
+ .gal figure{flex-basis:86vw}
+ .st h3{margin-top:20px}
+ th,td{font-size:14px}
+ .acc summary{font-size:18px}
+ .cd{gap:12px}.cd b{font-size:34px}.cd div{min-width:52px}
+ .ctaRow{gap:24px}
+ form input{font-size:16px}
+ .trust{font-size:11px}
+ .fcols{gap:18px}
+ .legal{flex-direction:column}
+ .buy .wrap{min-height:58px;gap:10px}
+ .buy .nm{font-size:14px;white-space:nowrap}
+ .buy .pr{font-size:22px}
+ .buy .rt{gap:10px}
+ .buy .btn{min-height:42px;padding:0 16px}
+}
+@media(max-width:380px){
+ .buy .nm{display:none}
+ .buy .wrap{justify-content:flex-end}
+}
+@media(min-width:601px) and (max-width:1024px){
+ .stage3d{height:min(62vh,600px)}
+ .tile{min-height:300px}
+}
 @media(prefers-reduced-motion:reduce){.ch,.hero,.big,.idx,.tile img,.gauge i{transition:none}}
 </style>
 </head>
@@ -965,7 +1037,7 @@ if(!still&&matchMedia('(pointer:fine)').matches){
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="watch3d.js?v=1796413009"></script>
+<script type="module" src="watch3d.js?v=1796415358"></script>
 <script>setTimeout(()=>{if(!document.documentElement.classList.contains('has3d'))document.documentElement.classList.add('no3d')},8000)</script>
 </body>
 </html>
