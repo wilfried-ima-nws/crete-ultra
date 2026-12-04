@@ -40,7 +40,7 @@ if (stage) {
   camera.position.set(7.5, 6.5, 9);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
-  controls.enablePan = false; controls.minDistance = 6; controls.maxDistance = 22;
+  controls.enablePan = false; controls.minDistance = 6; controls.maxDistance = 34;
   controls.target.set(0, 0, 0);
   controls.autoRotate = !still; controls.autoRotateSpeed = 0.6;
   controls.addEventListener('start', () => { controls.autoRotate = false; camGoal = null; });
@@ -131,10 +131,10 @@ if (stage) {
 
   // bezel with teeth
   add(L.bezel, lathe([[1.9, 0.56], [2.42, 0.56], [2.46, 0.7], [2.36, 0.86], [1.98, 0.86], [1.9, 0.56]]), M.ti);
-  const tooth = new THREE.BoxGeometry(0.13, 0.26, 0.12);
+  const tooth = new THREE.BoxGeometry(0.09, 0.22, 0.11);
   const teeth = new THREE.InstancedMesh(tooth, M.ti, 60);
   const dm = new THREE.Object3D();
-  for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; dm.position.set(Math.cos(a) * 2.46, 0.71, Math.sin(a) * 2.46); dm.rotation.set(0, -a, 0); dm.updateMatrix(); teeth.setMatrixAt(i, dm.matrix); }
+  for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; dm.position.set(Math.cos(a) * 2.44, 0.71, Math.sin(a) * 2.44); dm.rotation.set(0, -a, 0); dm.updateMatrix(); teeth.setMatrixAt(i, dm.matrix); }
   L.bezel.add(teeth);
 
   // screen + glass
@@ -237,7 +237,8 @@ if (stage) {
 
   // ---------- camera tween ----------
   let camGoal = null, tgtGoal = null;
-  function goTo(pos, target = new THREE.Vector3()) { camGoal = pos.clone(); tgtGoal = target.clone(); }
+  let fitK = 1;
+  function goTo(pos, target = new THREE.Vector3(), fit = true) { camGoal = fit ? pos.clone().sub(target).multiplyScalar(fitK).add(target) : pos.clone(); tgtGoal = target.clone(); }
   const VIEWS = {
     trois: [new THREE.Vector3(7.5, 6.5, 9), new THREE.Vector3(0, 0, 0)],
     face: [new THREE.Vector3(0.01, 13, 1.2), new THREE.Vector3(0, 0, 0)],
@@ -273,7 +274,8 @@ if (stage) {
   new MutationObserver(() => { night = document.documentElement.classList.contains('night'); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
   // ---------- resize & loop ----------
-  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const k = Math.max(1, 1.3 / camera.aspect); if (Math.abs(k - fitK) > 0.01) { camera.position.sub(controls.target).multiplyScalar(k / fitK).add(controls.target); fitK = k; } }
   new ResizeObserver(resize).observe(stage); resize();
   let lastScr = 0;
   visibleLoop(stage, t => {
