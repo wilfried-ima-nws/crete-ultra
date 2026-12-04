@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Crête Ultra : page de lancement d’une montre GPS d’ultra-trail fictive, film lu au défilement, simulation de course et configurateur.">
+<meta name="description" content="Crête Ultra : page de lancement d’une montre GPS d’ultra-trail fictive, atelier 3D, film lu au défilement, simulation de course.">
 <meta property="og:title" content="Crête Ultra">
-<meta property="og:image" content="assets/poster3.jpg">
 <title>Crête Ultra lancement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +264,45 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
 .cd b{display:block;font-weight:900;font-stretch:72%;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
 .cd span{font-size:12px}
 @media(max-width:900px){.hsx,.wr,.sim,.cfg{grid-template-columns:minmax(0,1fr)}.cfgv{min-height:380px}}
+
+/* atelier 3D */
+.studio{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px;margin-top:40px}
+.stage3d{position:relative;height:min(78vh,720px);align-self:start;background:radial-gradient(circle at 50% 38%,#30343a,#101113 72%);overflow:hidden}
+.stage3d.blue{background:radial-gradient(circle at 50% 40%,#123a66,#071a30 75%)}
+.stage3d canvas{cursor:grab}.stage3d canvas:active{cursor:grabbing}
+.stage3d canvas:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+.fallback3{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
+.fallback3 svg{width:min(300px,70%);height:auto}
+.has3d .fallback3{display:none}
+.no3d .only3d,.no3d .views3,.no3d .drag{display:none !important}
+.drag{position:absolute;left:16px;top:14px;color:#8d8f94}
+.hs3wrap{position:absolute;inset:0;pointer-events:none}
+.hs3{position:absolute;left:0;top:0;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:#140a03;font:700 11px "JetBrains Mono",monospace;transition:opacity .25s;pointer-events:auto;display:grid;place-items:center;padding:0}
+.hs3::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px rgba(255,91,20,.25);z-index:-1}
+.hs3{z-index:1}
+.hs3[aria-pressed=true]::before{background:var(--ink);box-shadow:0 0 0 7px rgba(238,236,230,.22)}
+.hcard3{position:absolute;left:16px;bottom:66px;max-width:min(340px,80%);background:rgba(12,13,15,.9);backdrop-filter:blur(8px);padding:16px 40px 16px 18px;border-left:3px solid var(--or);z-index:2}
+.hcard3 h3{font-size:22px;margin:8px 0 6px}
+.hcard3 p{color:#c9c7c1;font-size:15px}
+.hcard3 .x{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;color:#9a9ca1;font-size:22px;cursor:pointer}
+.views3{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.views3 button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(12,13,15,.66);color:#cfcdc7;cursor:pointer;font:500 13px Archivo,sans-serif;backdrop-filter:blur(6px)}
+.views3 button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.panel3{background:var(--bg);padding:clamp(18px,3vw,28px)}
+.panel3 .opt:first-child{margin-top:0}
+.panel3 label.mono{display:block;color:var(--mute);margin-bottom:6px}
+.bpb{margin-top:18px;min-height:44px;padding:0 16px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:600 14px Archivo,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.bpb .mono{border:1px solid currentColor;padding:1px 6px}
+.bpb[aria-pressed=true]{background:#123a66;border-color:#5fa2ff;color:#d8e8ff}
+/* terrain */
+.vtabs{display:flex;gap:6px;margin-bottom:12px}
+.vtabs button{min-height:36px;padding:0 14px;border:1px solid #3a3d43;background:transparent;color:var(--mute);font:500 13px Archivo,sans-serif;cursor:pointer}
+.vtabs button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.terrain{position:relative;height:300px;display:none;background:#15171a}
+.simg.t3d .terrain{display:block}.simg.t3d .fig{display:none}
+/* tilt */
+.tile{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage3d{height:min(80vh,560px)}}
 @media(max-width:1100px){.tele{display:none}.nightb{margin-left:auto}}
 @media(max-width:900px){.navl{display:none}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.sens{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -283,7 +321,7 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
 <nav class="top" aria-label="Navigation principale">
  <div class="wrap">
   <a class="brand" href="#film"><b>CRÊTE</b><span>Ultra</span></a>
-  <div class="navl" id="navl"><a href="#film">Aperçu</a><a href="#points">Essentiel</a><a href="#simulation">Simulation</a><a href="#configurer">Configurer</a><a href="#specs">Fiche technique</a></div>
+  <div class="navl" id="navl"><a href="#film">Aperçu</a><a href="#points">Essentiel</a><a href="#simulation">Simulation</a><a href="#configurer">Atelier 3D</a><a href="#specs">Fiche technique</a></div>
   <div class="tele mono" aria-hidden="true"><span>KM <b id="tk">0</b></span><span>ALT <b id="ta">1 240</b> m</span><span>D+ <b id="td">0</b> m</span><span id="tt">06:00</span></div>
   <button class="nightb" id="night" type="button" aria-pressed="false" title="Passe toute la page en lumière rouge, comme la montre la nuit">Mode nuit</button>
   <div class="navb"><a class="btn" href="#precommande">Précommander</a></div>
@@ -341,6 +379,35 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
   </div>
  </div>
 </section>
+
+<section class="sec" id="configurer" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="two" style="align-items:end">
+   <div><span class="mono or">ATELIER 3D</span><h2 style="margin-top:12px">Fais-la tourner, ouvre-la, compose-la</h2></div>
+   <p class="lede" style="margin:0">Glisse pour la faire tourner, fais défiler pour zoomer, touche un point orange pour découvrir une pièce. La touche B affiche le plan technique.</p>
+  </div>
+  <div class="studio">
+   <div class="stage3d" id="stage3d">
+    <div class="hs3wrap" id="hs3d"></div>
+    <span class="drag mono" aria-hidden="true">GLISSER · ZOOMER · TOUCHER</span>
+    <div class="hcard3" id="hcard3d" hidden><button class="x" type="button" aria-label="Fermer la fiche">×</button><span class="mono or"></span><h3></h3><p></p></div>
+    <div class="fallback3"><svg id="csvg" viewBox="0 0 300 520" role="img" aria-label="Aperçu de ta configuration"></svg></div>
+    <div class="views3" id="views3d" role="group" aria-label="Vues de la montre">
+     <button type="button" data-v="trois" aria-pressed="true">Trois-quarts</button><button type="button" data-v="face" aria-pressed="false">Face</button><button type="button" data-v="profil" aria-pressed="false">Profil</button><button type="button" data-v="dos" aria-pressed="false">Dos</button><button type="button" data-v="eclate" aria-pressed="false">Éclatée</button>
+    </div>
+   </div>
+   <div class="panel3">
+    <div class="opt only3d"><label for="xpl" class="mono">ÉCARTER LES PIÈCES</label><input type="range" id="xpl" min="0" max="1" step="0.01" value="0"></div>
+    <button class="bpb only3d" id="bp3d" type="button" aria-pressed="false">Plan technique <span class="mono">B</span></button>
+    <div class="opt"><span class="mono">FINITION DU BOÎTIER</span><div class="sw" id="cfin"></div></div>
+    <div class="opt"><span class="mono">BRACELET</span><div class="sw" id="cstr"></div></div>
+    <div class="opt"><span class="mono">BOUTON DE RETOUR</span><div class="sw" id="cbtn"></div></div>
+    <div class="sum"><div><span class="mono" style="color:var(--mute)" id="cname">CRÊTE ULTRA</span><br><b id="cprice">649 €</b></div><a class="btn or" href="#precommande">Précommander cette version</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 
 
 <section class="sec" id="demonter" style="padding-top:0">
@@ -428,7 +495,9 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
   <h2 style="margin-top:12px">170 km, 10 000 m D+, 40 heures</h2>
   <p class="lede">Fais avancer la course et regarde ce que la montre fait pour toi, de la ligne de départ à l’arrivée.</p>
   <div class="sim">
-   <div class="simg">
+   <div class="simg" id="simg">
+    <div class="vtabs only3d" role="group" aria-label="Affichage du parcours"><button type="button" data-t="p" aria-pressed="true">Profil</button><button type="button" data-t="t" aria-pressed="false">Terrain 3D</button></div>
+    <div class="terrain" id="terrain3d" role="img" aria-label="Le parcours en 3D sur le relief, avec ta position"></div>
     <div class="fig" id="simfig"><svg id="simsvg" role="img" aria-label="Profil de la course de 170 km avec ta position"></svg></div>
     <div class="ctrl">
      <button class="play" id="play" type="button" aria-label="Lancer la simulation"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="pic" d="M4 2 L14 8 L4 14Z" fill="currentColor"/></svg></button>
@@ -498,21 +567,7 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
 </section>
 
 
-<section class="sec" id="configurer" style="background:var(--bg2)">
- <div class="wrap">
-  <span class="mono or">CONFIGURER</span>
-  <h2 style="margin-top:12px">Compose la tienne</h2>
-  <div class="cfg">
-   <div class="cfgv"><svg id="csvg" viewBox="0 0 300 520" role="img" aria-label="Aperçu de ta configuration"></svg></div>
-   <div>
-    <div class="opt"><span class="mono">FINITION DU BOÎTIER</span><div class="sw" id="cfin"></div></div>
-    <div class="opt"><span class="mono">BRACELET</span><div class="sw" id="cstr"></div></div>
-    <div class="opt"><span class="mono">BOUTON DE RETOUR</span><div class="sw" id="cbtn"></div></div>
-    <div class="sum"><div><span class="mono" style="color:var(--mute)" id="cname">CRÊTE ULTRA</span><br><b id="cprice">649 €</b></div><a class="btn or" href="#precommande">Précommander cette version</a></div>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <section class="sec" id="comparer">
  <div class="wrap">
@@ -637,7 +692,7 @@ html.night{filter:sepia(1) saturate(5) hue-rotate(-48deg) brightness(.72) contra
   <div class="fcols">
    <div><b>Crête Ultra</b><a href="#film">Aperçu</a><a href="#points">Points forts</a><a href="#ecrans">Écrans</a></div>
    <div><b>Technique</b><a href="#autonomie">Autonomie</a><a href="#simulation">Simulation</a><a href="#capteurs">Capteurs</a><a href="#specs">Fiche technique</a></div>
-   <div><b>Choisir</b><a href="#poignet">À ton poignet</a><a href="#configurer">Configurer</a><a href="#comparer">Comparer</a><a href="#telephone">Téléphone et appli</a></div>
+   <div><b>Choisir</b><a href="#poignet">À ton poignet</a><a href="#configurer">Atelier 3D</a><a href="#comparer">Comparer</a><a href="#telephone">Téléphone et appli</a></div>
    <div><b>Aide</b><a href="#faq">Questions</a><a href="#precommande">Précommande</a></div>
   </div>
   <div class="legal"><span>© 2026 CRÊTE · Montre GPS d’ultra-trail</span><span>Produit fictif : caractéristiques, prix, conditions et photos de terrain sont des exemples générés pour la maquette.</span></div>
@@ -816,6 +871,7 @@ const slog=$('slog');slog.innerHTML=EVT.map(e=>`<li><span>${String(Math.floor(e[
 const simsvg=$('simsvg'),simfig=$('simfig');
 const drawSim=h=>{
  const W=simfig.clientWidth,H=simfig.clientHeight,L=40,R=10,T=14,B=26;
+ if(W<80||H<60)return;
  const X=hh=>L+(W-L-R)*hh/RH,Y=a=>T+(H-T-B)*(1-(a-pmin)/(pmax-pmin));
  let bands='';[[12.5,23.5],[36.5,40]].forEach(([a,b])=>bands+=`<rect x="${X(a)}" y="${T}" width="${X(b)-X(a)}" height="${H-T-B}" fill="#e23a1f" opacity=".08"/><text x="${X(a)+6}" y="${T+14}" fill="#e2593f" font-family="JetBrains Mono,monospace" font-size="11">NUIT</text>`);
  let d='',dd='';for(let i=0;i<=160;i++){const hh=i/160*RH;const p=`${X(hh).toFixed(1)} ${Y(altAt(kmAt(hh))).toFixed(1)}`;d+=(i?' L':'M')+p;if(hh<=h)dd+=(i?' L':'M')+p}
@@ -833,6 +889,7 @@ const sim=()=>{
  $('sev').innerHTML=`<span class="mono" style="color:${night(h)?'#e2593f':'var(--or)'}">${night(h)?'ÉCRAN ROUGE':'ÉCRAN JOUR'}</span><br>${EVT[cur][1]}`;
  [...slog.children].forEach((li,i)=>{li.className=i<cur?'past':i===cur?'now':''});
  drawSim(h);
+ window.dispatchEvent(new CustomEvent('crete:sim',{detail:h/RH}));
 };
 $('simh').addEventListener('input',sim);
 let playing=false,lastT=0;
@@ -866,7 +923,9 @@ const drawCfg=()=>{
  <circle cx="150" cy="260" r="92" fill="url(#cg)"/>`;
  const price=649+f.p+st.p;const ps=fmt(price)+NB+'€';
  $('cprice').textContent=ps;$('cname').textContent=('Crête Ultra · '+f.n+' · '+st.n).toUpperCase();
- $('bprice').textContent=ps;$('ctap').textContent=ps;$('hprice').textContent=ps;$('bconf').textContent='· '+f.n+' · '+st.n;
+ $('bprice').textContent=ps;$('ctap').textContent=ps;$('hprice').textContent=ps;
+ window.__creteCfg={case:f.c,bezel:f.b,strap:st.k==='ti'?'#a9a8a2':st.c,btnOrange:bt.k==='or'};
+ window.dispatchEvent(new CustomEvent('crete:cfg',{detail:window.__creteCfg}));$('bconf').textContent='· '+f.n+' · '+st.n;
 };
 drawCfg();
 
@@ -882,7 +941,22 @@ const cdEl=$('cd');
 const cd=()=>{let s=Math.max(0,Math.floor((OPEN-new Date())/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;
  cdEl.innerHTML=[[d,'JOURS'],[h,'HEURES'],[m,'MINUTES'],[s,'SECONDES']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
 cd();setInterval(cd,1000);
+
+/* --- terrain tab --- */
+const simg=$('simg');
+simg.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;simg.classList.toggle('t3d',b.dataset.t==='t');for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);window.dispatchEvent(new CustomEvent('crete:sim',{detail:+$('simh').value/RH}))});
+
+/* --- 3D tilt on tiles --- */
+if(!still&&matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.tile').forEach(t=>{
+  t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(6px)`});
+  t.addEventListener('pointerleave',()=>{t.style.transform=''});
+ });
+}
 }
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="watch3d.js?v=1796412458"></script>
+<script>setTimeout(()=>{if(!document.documentElement.classList.contains('has3d'))document.documentElement.classList.add('no3d')},8000)</script>
 </body>
 </html>

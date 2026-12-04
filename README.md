@@ -3,10 +3,12 @@
 Page de lancement d’une montre GPS d’ultra-trail **fictive**, réalisée comme projet de portfolio.
 
 - Film d’accueil lu au défilement (la montre se démonte en huit couches)
+- Atelier 3D (three.js) : rotation, vues, éclatement, plan technique, points d’intérêt, configurateur en temps réel
+- Terrain 3D de la course synchronisé avec la simulation
 - Simulation d’une course de 170 km, calculateur d’autonomie, configurateur, cadran interactif
 - Mode nuit, comparatif, galerie, compte à rebours
 
-Site statique : un seul `index.html` et un dossier `assets/`. Aucune compilation nécessaire.
+Site statique : `index.html`, `watch3d.js` (module three.js chargé depuis jsDelivr) et un dossier `assets/`. Aucune compilation nécessaire.
 
 ## Lancer en local
 
