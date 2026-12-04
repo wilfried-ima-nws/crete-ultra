@@ -892,12 +892,21 @@ const sim=()=>{
  window.dispatchEvent(new CustomEvent('crete:sim',{detail:h/RH}));
 };
 $('simh').addEventListener('input',sim);
-let playing=false,lastT=0;
-const pic=$('pic');
-const step=t=>{if(!playing)return;const dt=lastT?(t-lastT)/1000:0;lastT=t;const r=$('simh');let v=+r.value+dt*2.2;if(v>=RH){v=RH;playing=false;pic.setAttribute('d','M4 2 L14 8 L4 14Z');$('play').setAttribute('aria-label','Relancer la simulation')}r.value=v;sim();if(playing)requestAnimationFrame(step)};
-$('play').addEventListener('click',()=>{playing=!playing;lastT=0;
- if(playing){if(+$('simh').value>=RH)$('simh').value=0;pic.setAttribute('d','M4 2 H7 V14 H4Z M9 2 H12 V14 H9Z');$('play').setAttribute('aria-label','Mettre en pause');requestAnimationFrame(step)}
- else{pic.setAttribute('d','M4 2 L14 8 L4 14Z');$('play').setAttribute('aria-label','Reprendre la simulation')}});
+let playing=false,lastT=0,simT=0,auto=false;
+const pic=$('pic'),pbtn=$('play'),srange=$('simh');
+const setIcon=()=>{pic.setAttribute('d',playing?'M4 2 H7 V14 H4Z M9 2 H12 V14 H9Z':'M4 2 L14 8 L4 14Z');pbtn.setAttribute('aria-label',playing?'Mettre en pause':simT>=RH?'Relancer la simulation':'Lancer la simulation')};
+const step=t=>{if(!playing)return;const dt=lastT?Math.min(.1,(t-lastT)/1000):0;lastT=t;simT=Math.min(RH,simT+dt*2.4);srange.value=simT;sim();if(simT>=RH){playing=false;setIcon();return}requestAnimationFrame(step)};
+const startSim=()=>{if(simT>=RH)simT=0;playing=true;lastT=0;setIcon();requestAnimationFrame(step)};
+const stopSim=()=>{playing=false;setIcon()};
+pbtn.addEventListener('click',()=>{auto=false;playing?stopSim():startSim()});
+srange.addEventListener('input',()=>{simT=+srange.value});
+/* lecture automatique quand la simulation entre à l'écran */
+let autoDone=false;
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;
+ if(v&&!autoDone&&!still){autoDone=true;auto=true;startSim()}
+ else if(!v&&playing&&auto){stopSim();auto='paused'}
+ else if(v&&auto==='paused'&&simT<RH){auto=true;startSim()}
+},{threshold:.45}).observe($('simg'));
 const simRo=new ResizeObserver(()=>drawSim(+$('simh').value));simRo.observe(simfig);
 sim();
 
@@ -956,7 +965,7 @@ if(!still&&matchMedia('(pointer:fine)').matches){
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="watch3d.js?v=1796412458"></script>
+<script type="module" src="watch3d.js?v=1796413009"></script>
 <script>setTimeout(()=>{if(!document.documentElement.classList.contains('has3d'))document.documentElement.classList.add('no3d')},8000)</script>
 </body>
 </html>
