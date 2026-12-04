@@ -871,6 +871,7 @@ const slog=$('slog');slog.innerHTML=EVT.map(e=>`<li><span>${String(Math.floor(e[
 const simsvg=$('simsvg'),simfig=$('simfig');
 const drawSim=h=>{
  const W=simfig.clientWidth,H=simfig.clientHeight,L=40,R=10,T=14,B=26;
+ if(W<80||H<60)return;
  const X=hh=>L+(W-L-R)*hh/RH,Y=a=>T+(H-T-B)*(1-(a-pmin)/(pmax-pmin));
  let bands='';[[12.5,23.5],[36.5,40]].forEach(([a,b])=>bands+=`<rect x="${X(a)}" y="${T}" width="${X(b)-X(a)}" height="${H-T-B}" fill="#e23a1f" opacity=".08"/><text x="${X(a)+6}" y="${T+14}" fill="#e2593f" font-family="JetBrains Mono,monospace" font-size="11">NUIT</text>`);
  let d='',dd='';for(let i=0;i<=160;i++){const hh=i/160*RH;const p=`${X(hh).toFixed(1)} ${Y(altAt(kmAt(hh))).toFixed(1)}`;d+=(i?' L':'M')+p;if(hh<=h)dd+=(i?' L':'M')+p}

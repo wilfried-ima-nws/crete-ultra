@@ -293,19 +293,19 @@ if (tbox) {
   const renderer = makeRenderer(tbox);
   renderer.toneMapping = THREE.NoToneMapping;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x15171a, 26, 60);
+  scene.fog = new THREE.Fog(0x15171a, 34, 70);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
   const S = 40, N = 180;
   const hgt = (x, z) => {
     const r = 3.2 * Math.sin(x * 0.18 + 1.2) * Math.cos(z * 0.16) + 1.8 * Math.sin(x * 0.41 + z * 0.23) + 0.9 * Math.sin(x * 0.9 - z * 0.7) + 0.5 * Math.cos(z * 1.1 + x * 0.3);
-    return r + 2.2 * Math.exp(-((z - 2) ** 2) / 60) * Math.sin(x * 0.25);
+    return 0.55 * (r + 2.2 * Math.exp(-((z - 2) ** 2) / 60) * Math.sin(x * 0.25));
   };
   const geo = new THREE.PlaneGeometry(S, S, N, N); geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
     const y = hgt(pos.getX(i), pos.getZ(i)); pos.setY(i, y);
-    const k = (y + 6) / 12;
-    if (k < 0.45) c.set(0x2c3a2a).lerp(new THREE.Color(0x4a5a3a), k / 0.45); else if (k < 0.75) c.set(0x5a5a52).lerp(new THREE.Color(0x77756c), (k - 0.45) / 0.3); else c.set(0x8d8b84).lerp(new THREE.Color(0xdedcd5), (k - 0.75) / 0.25);
+    const k = (y + 3.3) / 6.6;
+    if (k < 0.5) c.set(0x26331f).lerp(new THREE.Color(0x45543a), k / 0.5); else if (k < 0.8) c.set(0x55554d).lerp(new THREE.Color(0x6e6c63), (k - 0.5) / 0.3); else c.set(0x7f7d76).lerp(new THREE.Color(0xb9b7b0), (k - 0.8) / 0.2);
     col.set([c.r, c.g, c.b], i * 3);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -314,12 +314,12 @@ if (tbox) {
   const sun = new THREE.DirectionalLight(0xfff1dd, 2.4); sun.position.set(-14, 18, 8); scene.add(sun);
   scene.add(new THREE.HemisphereLight(0xbcd4ff, 0x20160e, 0.6));
   // route
-  const rp = []; for (let i = 0; i <= 60; i++) { const x = -17 + i * 34 / 60; const z = 6 * Math.sin(i / 60 * Math.PI * 2.3) + 2 * Math.sin(i / 7); rp.push(new THREE.Vector3(x, hgt(x, z) + 0.18, z)); }
+  const rp = []; for (let i = 0; i <= 60; i++) { const x = -17 + i * 34 / 60; const z = 6 * Math.sin(i / 60 * Math.PI * 2.3) + 2 * Math.sin(i / 7); rp.push(new THREE.Vector3(x, hgt(x, z) + 0.12, z)); }
   const curve = new THREE.CatmullRomCurve3(rp);
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.09, 6), new THREE.MeshBasicMaterial({ color: 0x5b5d62 })));
-  const done = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.12, 6), new THREE.MeshBasicMaterial({ color: 0xff5b14 })); scene.add(done);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.13, 6), new THREE.MeshBasicMaterial({ color: 0xd8d6cf })));
+  const done = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.2, 6), new THREE.MeshBasicMaterial({ color: 0xff5b14 })); scene.add(done);
   done.geometry.setDrawRange(0, 0);
-  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 12), new THREE.MeshBasicMaterial({ color: 0xff5b14 })); scene.add(marker);
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 12), new THREE.MeshBasicMaterial({ color: 0xff5b14 })); scene.add(marker);
   const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), new THREE.MeshBasicMaterial({ color: 0xeeece6 })); scene.add(pin);
   let prog = 0, ang = 0.6;
   window.addEventListener('crete:sim', e => { prog = Math.max(0, Math.min(1, e.detail)); });
@@ -330,8 +330,8 @@ if (tbox) {
     const p = curve.getPointAt(Math.min(prog, 0.999)); marker.position.copy(p); pin.position.set(p.x, p.y + 1.1, p.z);
     done.geometry.setDrawRange(0, Math.floor(idx * prog / 6) * 6);
     if (!still) ang += 0.0012;
-    const r = 24; camera.position.set(p.x * 0.4 + Math.cos(ang) * r, 15, p.z * 0.4 + Math.sin(ang) * r);
-    camera.lookAt(p.x * 0.6, 0, p.z * 0.6);
+    const r = 25; camera.position.set(p.x * 0.35 + Math.cos(ang) * r, 21, p.z * 0.35 + Math.sin(ang) * r);
+    camera.lookAt(p.x * 0.5, -1, p.z * 0.5);
     renderer.render(scene, camera);
   });
   tbox.classList.add('ready');
